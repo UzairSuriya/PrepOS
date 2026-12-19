@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo" data-mode="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#4f46e5" />
+<title>PrepOS 2027 — Entry Test & Board Tracker</title>
+<link rel="manifest" href="./manifest.json" />
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.12);
+    --transition: 0.18s ease;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef2ff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-soft: rgba(79, 70, 229, 0.12);
+    --secondary: #10b981;
+    --secondary-soft: rgba(16, 185, 129, 0.14);
+    --accent: #f43f5e;
+    --accent-soft: rgba(244, 63, 94, 0.12);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --heat-0: #e2e8f0;
+    --heat-1: #bbf7d0;
+    --heat-2: #4ade80;
+    --heat-3: #16a34a;
+    --heat-4: #14532d;
+  }
+
+  /* 6 Themes x Light & Dark */
+  [data-theme="indigo"][data-mode="dark"] {
+    --bg: #0b1020; --surface: #131a30; --surface-2: #1c2644;
+    --text: #f1f5f9; --text-muted: #94a3b8; --border: #263354;
+    --primary: #818cf8; --primary-soft: rgba(129, 140, 248, 0.18);
+    --secondary: #34d399; --secondary-soft: rgba(52, 211, 153, 0.16);
+    --accent: #fb7185; --accent-soft: rgba(251, 113, 133, 0.16);
+    --heat-0: #1e293b; --heat-1: #064e3b; --heat-2: #047857; --heat-3: #10b981; --heat-4: #6ee7b7;
+  }
+
+  [data-theme="ocean"][data-mode="light"] {
+    --bg: #f0f9ff; --surface: #ffffff; --surface-2: #e0f2fe;
+    --text: #0c2333; --text-muted: #4b6b80; --border: #bae6fd;
+    --primary: #0d9488; --primary-soft: rgba(13, 148, 136, 0.12);
+    --secondary: #2563eb; --secondary-soft: rgba(37, 99, 235, 0.12);
+    --accent: #f97316; --accent-soft: rgba(249, 115, 22, 0.14);
+  }
+  [data-theme="ocean"][data-mode="dark"] {
+    --bg: #071923; --surface: #0d2736; --surface-2: #14364a;
+    --text: #ecfeff; --text-muted: #8fb3c4; --border: #1e4b63;
+    --primary: #2dd4bf; --primary-soft: rgba(45, 212, 191, 0.16);
+    --secondary: #60a5fa; --secondary-soft: rgba(96, 165, 250, 0.16);
+    --accent: #fb923c; --accent-soft: rgba(251, 146, 60, 0.16);
+    --heat-0: #133142; --heat-1: #115e59; --heat-2: #0d9488; --heat-3: #2dd4bf; --heat-4: #99f6e4;
+  }
+
+  [data-theme="forest"][data-mode="light"] {
+    --bg: #f2f9f5; --surface: #ffffff; --surface-2: #dcfce7;
+    --text: #0d2618; --text-muted: #4a6b57; --border: #bbf7d0;
+    --primary: #059669; --primary-soft: rgba(5, 150, 105, 0.12);
+    --secondary: #4d7c0f; --secondary-soft: rgba(77, 124, 15, 0.12);
+    --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.14);
+  }
+  [data-theme="forest"][data-mode="dark"] {
+    --bg: #071810; --surface: #0e261b; --surface-2: #163627;
+    --text: #ecfdf5; --text-muted: #8ab89f; --border: #1f4a36;
+    --primary: #34d399; --primary-soft: rgba(52, 211, 153, 0.16);
+    --secondary: #a3e635; --secondary-soft: rgba(163, 230, 53, 0.16);
+    --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, 0.16);
+    --heat-0: #153124; --heat-1: #065f46; --heat-2: #059669; --heat-3: #34d399; --heat-4: #a7f3d0;
+  }
+
+  [data-theme="berry"][data-mode="light"] {
+    --bg: #fdf2f8; --surface: #ffffff; --surface-2: #fce7f3;
+    --text: #2a0e22; --text-muted: #7a4b6b; --border: #fbcfe8;
+    --primary: #db2777; --primary-soft: rgba(219, 39, 119, 0.12);
+    --secondary: #7e22ce; --secondary-soft: rgba(126, 34, 206, 0.12);
+    --accent: #0284c7; --accent-soft: rgba(2, 132, 199, 0.12);
+  }
+  [data-theme="berry"][data-mode="dark"] {
+    --bg: #180915; --surface: #261022; --surface-2: #361731;
+    --text: #fdf2f8; --text-muted: #cca0c2; --border: #4d2246;
+    --primary: #f472b6; --primary-soft: rgba(244, 114, 182, 0.18);
+    --secondary: #c084fc; --secondary-soft: rgba(192, 132, 252, 0.18);
+    --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.16);
+    --heat-0: #33162e; --heat-1: #831843; --heat-2: #db2777; --heat-3: #f472b6; --heat-4: #fbcfe8;
+  }
+
+  [data-theme="citrus"][data-mode="light"] {
+    --bg: #fffbeb; --surface: #ffffff; --surface-2: #fef3c7;
+    --text: #1e293b; --text-muted: #64748b; --border: #fde68a;
+    --primary: #d97706; --primary-soft: rgba(217, 119, 6, 0.14);
+    --secondary: #334155; --secondary-soft: rgba(51, 65, 85, 0.12);
+    --accent: #65a30d; --accent-soft: rgba(101, 163, 13, 0.14);
+  }
+  [data-theme="citrus"][data-mode="dark"] {
+    --bg: #121210; --surface: #1e1d18; --surface-2: #2b2920;
+    --text: #fefce8; --text-muted: #b8b29a; --border: #3d392b;
+    --primary: #fbbf24; --primary-soft: rgba(251, 191, 36, 0.16);
+    --secondary: #94a3b8; --secondary-soft: rgba(148, 163, 184, 0.16);
+    --accent: #a3e635; --accent-soft: rgba(163, 230, 53, 0.16);
+    --heat-0: #2a271f; --heat-1: #78350f; --heat-2: #d97706; --heat-3: #fbbf24; --heat-4: #fef08a;
+  }
+
+  [data-theme="sakura"][data-mode="light"] {
+    --bg: #fff5f5; --surface: #ffffff; --surface-2: #ffe4e6;
+    --text: #2a1820; --text-muted: #785866; --border: #fecdd3;
+    --primary: #f43f5e; --primary-soft: rgba(244, 63, 94, 0.12);
+    --secondary: #8b5cf6; --secondary-soft: rgba(139, 92, 246, 0.12);
+    --accent: #14b8a6; --accent-soft: rgba(20, 184, 166, 0.12);
+  }
+  [data-theme="sakura"][data-mode="dark"] {
+    --bg: #170d12; --surface: #24151c; --surface-2: #341e29;
+    --text: #fff1f2; --text-muted: #cca8b5; --border: #4a2a38;
+    --primary: #fb7185; --primary-soft: rgba(251, 113, 133, 0.18);
+    --secondary: #a78bfa; --secondary-soft: rgba(167, 139, 250, 0.18);
+    --accent: #2dd4bf; --accent-soft: rgba(45, 212, 191, 0.16);
+    --heat-0: #2e1923; --heat-1: #881337; --heat-2: #e11d48; --heat-3: #fb7185; --heat-4: #fecdd3;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
+  body { padding-bottom: 84px; }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: grid; place-items: center;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 600; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; cursor: pointer; font-size: 16px;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 800; }
+  .muted { color: var(--text-muted); font-size: 12px; }
+
+  .phase-banner {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; border: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .phase-banner .muted { color: rgba(255,255,255,0.86); }
+  .phase-pill {
+    background: rgba(255,255,255,0.22); color: #fff;
+    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 640px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2.stack-sm { grid-template-columns: 1fr; }
+  }
+
+  .countdown-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; position: relative; overflow: hidden;
+  }
+  .countdown-box.is-focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .countdown-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .countdown-days { font-size: 28px; font-weight: 900; color: var(--primary); line-height: 1.1; margin: 4px 0; }
+  .countdown-sub { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .rings-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ring-card { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 12px; padding: 12px; border: 1px solid var(--border); }
+  .ring-svg { width: 64px; height: 64px; flex-shrink: 0; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--border); stroke-width: 7; }
+  .ring-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
+
+  .btn {
+    border: none; border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: #fff; transition: var(--transition);
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-secondary { background: var(--secondary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost { background: var(--primary-soft); color: var(--primary); }
+  .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+
+  .seg-control {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--primary); color: #fff; }
+
+  .quote-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 13px 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .quote-text { font-size: 13px; font-weight: 700; margin: 0; }
+  .quote-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .plan-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px;
+    background: var(--bg); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .plan-item.done { opacity: 0.6; }
+  .plan-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; background: var(--surface); border: 1px solid var(--border);
+  }
+  .chip-weak { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .chip-progress { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .chip-strong { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .chip-done { background: var(--secondary-soft); color: var(--secondary); border-color: transparent; }
+
+  .subject-block { margin-bottom: 14px; }
+  .subject-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .chapter-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px;
+    background: var(--surface);
+  }
+  .chapter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .chapter-title { font-weight: 800; font-size: 13px; margin: 0; }
+  .chapter-sub { font-size: 12px; color: var(--text-muted); margin: 3px 0 6px; }
+  .chapter-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+  select, input[type="text"], input[type="number"], input[type="date"], textarea {
+    font-family: var(--font); font-size: 13px; padding: 7px 10px;
+    border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); outline: none;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--primary); }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+  .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  .timer-display { font-size: 46px; font-weight: 900; text-align: center; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; margin: 10px 0; color: var(--primary); }
+  .quick-log-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+
+  .heatmap-wrap { overflow-x: auto; padding-bottom: 6px; }
+  .heatmap-grid { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 4px; width: max-content; }
+  .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--heat-0); }
+  .heat-1 { background: var(--heat-1); }
+  .heat-2 { background: var(--heat-2); }
+  .heat-3 { background: var(--heat-3); }
+  .heat-4 { background: var(--heat-4); }
+
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .badge-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;
+    background: var(--bg); opacity: 0.52;
+  }
+  .badge-card.unlocked { opacity: 1; background: var(--surface); border-color: var(--primary); box-shadow: var(--shadow); }
+  .badge-tier { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tier-bronze { color: #b45309; }
+  .tier-silver { color: #64748b; }
+  .tier-gold { color: #d97706; }
+  .tier-platinum { color: var(--primary); }
+
+  .wrapped-card {
+    background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+    border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  .stat-big { font-size: 22px; font-weight: 900; color: var(--primary); }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .theme-opt {
+    border: 2px solid var(--border); border-radius: 12px; padding: 9px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; background: var(--bg); font-weight: 700; font-size: 12px;
+  }
+  .theme-opt.active { border-color: var(--primary); background: var(--surface-2); }
+  .swatch-row { display: flex; gap: 3px; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10px; font-weight: 700; padding: 5px 2px; cursor: pointer; border-radius: 10px;
+  }
+  .nav-btn span.ico { font-size: 17px; }
+  .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+  .toast {
+    position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 12px;
+    font-size: 12px; font-weight: 700; display: none; align-items: center; gap: 10px;
+    z-index: 80; box-shadow: var(--shadow-lg); max-width: 92vw;
+  }
+  .toast.show { display: flex; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+
+  @media print {
+    .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    .tab-panel { display: none !important; }
+    #tab-wrapped { display: block !important; }
+    .card, .wrapped-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-badge">27</div>
+    <div>
+      <h1>PrepOS 2027</h1>
+      <small id="headerSubtitle">Entry-Test &amp; BIEK CS Tracker</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="modeToggleBtn" title="Toggle Light/Dark">🌙</button>
+    <button class="icon-btn" id="openSettingsBtn" title="Settings">⚙️</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: DASHBOARD -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="card phase-banner">
+      <div>
+        <div class="phase-pill" id="activePhaseBadge">ENTRY-TEST FOCUS</div>
+        <h2 style="margin:6px 0 2px;font-size:18px;">Assalam-o-Alaikum, Uzair</h2>
+        <div class="muted" id="phaseHint">Targeting FAST-NUCES &amp; IBA Karachi Round 2 (Fall 2027)</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);" id="studyModeToggle">Vacation: 4h</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);" id="focusOverrideBtn">Auto Phase</button>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px;" id="countdownGrid"></div>
+
+    <div class="card quote-card" style="padding:13px 15px;">
+      <div>
+        <p class="quote-text" id="dailyQuoteText"></p>
+        <div class="quote-sub" id="dailyQuoteMeta">Daily Discipline Line</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="nextQuoteBtn">↻ Next</button>
+    </div>
+
+    <div class="card">
+      <div class="rings-row">
+        <div class="ring-card">
+          <svg class="ring-svg" viewBox="0 0 72 72">
+            <circle class="ring-track" cx="36" cy="36" r="29"></circle>
+            <circle class="ring-fill" id="syllabusRing" cx="36" cy="36" r="29" stroke="var(--primary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+          </svg>
+          <div>
+            <div style="font-size:20px;font-weight:900;" id="syllabusPct">0%</div>
+            <div class="muted">Overall Syllabus</div>
+            <div class="muted" id="syllabusCountText">0 / 0 chapters</div>
+          </div>
+        </div>
+        <div class="ring-card">
+          <svg class="ring-svg" viewBox="0 0 72 72">
+            <circle class="ring-track" cx="36" cy="36" r="29"></circle>
+            <circle class="ring-fill" id="todayRing" cx="36" cy="36" r="29" stroke="var(--secondary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+          </svg>
+          <div>
+            <div style="font-size:20px;font-weight:900;" id="todayHoursVal">0m</div>
+            <div class="muted" id="todayTargetLabel">of 4h target</div>
+            <div class="muted" id="streakMini">🔥 0-day streak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Today's Smart Plan</h3>
+          <div class="muted" id="todayPlanSubtitle">Auto-picked for your active exam focus</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="completeTodayRemainingBtn">✓ Complete Remaining</button>
+      </div>
+      <div id="todayPlanList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SYLLABUS -->
+  <section id="tab-syllabus" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="seg-control" id="syllabusSectionTabs">
+          <button class="seg-btn active" data-sec="fast">FAST-NUCES</button>
+          <button class="seg-btn" data-sec="iba">IBA Round 2</button>
+          <button class="seg-btn" data-sec="biek">BIEK HSC-II</button>
+        </div>
+        <button class="btn btn-sm" id="addChapterBtn">+ Add Chapter</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="syllabusSearch" placeholder="Search chapter or topic..." style="flex:1;min-width:160px;" />
+        <select id="syllabusStatusFilter">
+          <option value="all">All Status</option>
+          <option value="Not Started">Not Started</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Weak">Weak</option>
+          <option value="Strong">Strong</option>
+          <option value="Done">Done</option>
+        </select>
+      </div>
+    </div>
+    <div id="syllabusContainer"></div>
+  </section>
+
+  <!-- TAB 3: STUDY LOG & TIMER -->
+  <section id="tab-log" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Focus / Pomodoro Timer</h3>
+          <div class="muted">Completed focus blocks auto-log to today's streak</div>
+        </div>
+        <div class="seg-control" id="timerPresetRow">
+          <button class="seg-btn active" data-focus="25" data-break="5">25/5</button>
+          <button class="seg-btn" data-focus="45" data-break="10">45/10</button>
+          <button class="seg-btn" data-focus="50" data-break="10">50/10</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:4px;">
+        <span class="chip" id="timerPhaseLabel">Focus Session</span>
+        <input type="number" id="customFocusMin" min="5" max="180" placeholder="Custom min" style="width:110px;" />
+        <button class="btn btn-outline btn-sm" id="applyCustomFocusBtn">Set</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn" id="timerStartPauseBtn">▶ Start</button>
+        <button class="btn btn-outline" id="timerResetBtn">↺ Reset</button>
+        <button class="btn btn-secondary" id="timerLogNowBtn">✓ Log Elapsed</button>
+      </div>
+      <div class="quick-log-row">
+        <button class="btn btn-ghost btn-sm" data-quicklog="15">+15m</button>
+        <button class="btn btn-ghost btn-sm" data-quicklog="30">+30m</button>
+        <button class="btn btn-ghost btn-sm" data-quicklog="60">+1h</button>
+        <input type="number" id="customLogMin" min="1" max="600" placeholder="min" style="width:72px;" />
+        <button class="btn btn-outline btn-sm" id="addCustomLogBtn">Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Consistency Heatmap</h3>
+          <div class="muted" id="streakSummaryText">Min 60m keeps streak alive • 100% target = darkest shade</div>
+        </div>
+        <div class="chip chip-done" id="rolloverInfoChip">Rollover: 4:00 AM</div>
+      </div>
+      <div class="heatmap-wrap">
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-muted);">
+        <span>Last 12 weeks</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span>Less</span>
+          <span class="heat-cell"></span>
+          <span class="heat-cell heat-1"></span>
+          <span class="heat-cell heat-2"></span>
+          <span class="heat-cell heat-3"></span>
+          <span class="heat-cell heat-4"></span>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:8px;">Recent Study Days</h3>
+      <div id="recentLogsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: LIVE CALCULATORS & MOCKS -->
+  <section id="tab-calc" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">FAST-NUCES Karachi Live Aggregate</h3>
+          <div class="muted">Instant auto-update • Negative marking: -0.25 per wrong MCQ</div>
+        </div>
+        <span class="chip chip-strong" id="fastMeritPill">Academic Merit: 33.03 / 50</span>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label>Correct MCQs</label>
+          <input type="number" id="fastCorrect" min="0" value="78" />
+        </div>
+        <div class="field">
+          <label>Wrong MCQs (-0.25)</label>
+          <input type="number" id="fastWrong" min="0" value="12" />
+        </div>
+        <div class="field">
+          <label>Total MCQs</label>
+          <input type="number" id="fastTotal" min="1" value="100" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:10px;">
+        <div><span class="muted">Net Test Score</span><div style="font-size:20px;font-weight:900;" id="fastNetScore">75.00 / 100</div></div>
+        <div><span class="muted">Test %</span><div style="font-size:20px;font-weight:900;color:var(--primary);" id="fastTestPct">75.00%</div></div>
+        <div><span class="muted">Final Aggregate</span><div style="font-size:20px;font-weight:900;color:var(--secondary);" id="fastAggregate">70.53%</div></div>
+      </div>
+      <div id="fastTargetsBox"></div>
+      <button class="btn btn-sm" id="saveFastMockBtn" style="margin-top:8px;">+ Save FAST Mock to History</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">IBA Karachi Round 2 Live Calculator</h3>
+          <div class="muted">Dual sectional cut-offs: 88/180 min • 104+/180 safe</div>
+        </div>
+        <span class="chip" id="ibaStatusPill">Status</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Math Score (/180)</label>
+          <input type="number" id="ibaMath" min="0" max="180" value="104" />
+        </div>
+        <div class="field">
+          <label>English Score (/180)</label>
+          <input type="number" id="ibaEng" min="0" max="180" value="104" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:10px;">
+        <div><span class="muted">Total Score</span><div style="font-size:22px;font-weight:900;color:var(--primary);" id="ibaTotalScore">208 / 360</div></div>
+        <div><span class="muted">Math Section</span><div style="font-size:15px;font-weight:800;" id="ibaMathStatus">104/180</div></div>
+        <div><span class="muted">English Section</span><div style="font-size:15px;font-weight:800;" id="ibaEngStatus">104/180</div></div>
+      </div>
+      <div id="ibaTargetsBox"></div>
+      <button class="btn btn-secondary btn-sm" id="saveIbaMockBtn" style="margin-top:8px;">+ Save IBA Mock to History</button>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:8px;">Mock Test History</h3>
+      <div id="mockHistoryList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BADGES & WRAPPED -->
+  <section id="tab-wrapped" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Progress Wrapped</h3>
+          <div class="muted">Print-to-PDF ready, zero external libraries</div>
+        </div>
+        <button class="btn btn-sm no-print" onclick="window.print()">🖨 Print / Save PDF</button>
+      </div>
+      <div class="seg-control no-print" style="margin-bottom:12px;" id="wrappedModeTabs">
+        <button class="seg-btn active" data-wmode="month">Month-Wise</button>
+        <button class="seg-btn" data-wmode="full">Final Full-Prep</button>
+      </div>
+      <div id="monthPickerRow" class="no-print" style="margin-bottom:12px;">
+        <select id="wrappedMonthSelect"></select>
+      </div>
+      <div class="wrapped-card" id="wrappedContent"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Milestones &amp; Badges</h3>
+        <span class="chip chip-strong" id="badgeCountPill">0 / 12 Unlocked</span>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span>Home</span></button>
+  <button class="nav-btn" data-tab="syllabus"><span class="ico">📚</span><span>Syllabus</span></button>
+  <button class="nav-btn" data-tab="log"><span class="ico">⏱</span><span>Focus</span></button>
+  <button class="nav-btn" data-tab="calc"><span class="ico">🧮</span><span>Calc</span></button>
+  <button class="nav-btn" data-tab="wrapped"><span class="ico">🏆</span><span>Wrapped</span></button>
+</nav>
+
+<div class="toast" id="toast">
+  <span id="toastMsg">Done!</span>
+  <button class="btn btn-sm btn-accent" id="toastUndoBtn" style="display:none;">Undo</button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title">Settings &amp; Themes</h3>
+      <button class="icon-btn" id="closeSettingsBtn">✕</button>
+    </div>
+
+    <div class="field"><label>Color Theme (6 Themes × Light &amp; Dark)</label></div>
+    <div class="theme-grid" id="themePickerGrid" style="margin-bottom:12px;"></div>
+
+    <h4 style="margin:10px 0 6px;">Target Exam Dates</h4>
+    <div class="grid-2">
+      <div class="field"><label>BIEK Prep Start</label><input type="date" id="setBiekStart" /></div>
+      <div class="field"><label>BIEK Board Exam</label><input type="date" id="setBiekDate" /></div>
+      <div class="field"><label>FAST-NUCES Test</label><input type="date" id="setFastDate" /></div>
+      <div class="field"><label>IBA Round 2 Test</label><input type="date" id="setIbaDate" /></div>
+    </div>
+
+    <h4 style="margin:10px 0 6px;">Academic Profile &amp; Weightages</h4>
+    <div class="grid-2">
+      <div class="field"><label>Matric %</label><input type="number" step="0.01" id="setMatricPct" /></div>
+      <div class="field"><label>HSC Part-I %</label><input type="number" step="0.01" id="setHscPct" /></div>
+      <div class="field"><label>FAST Matric Weight %</label><input type="number" id="setMatricW" /></div>
+      <div class="field"><label>FAST HSC-I Weight %</label><input type="number" id="setHscW" /></div>
+    </div>
+
+    <h4 style="margin:10px 0 6px;">Daily Targets &amp; Late-Night Rollover</h4>
+    <div class="grid-3">
+      <div class="field"><label>Vacation Target (min)</label><input type="number" id="setVacTarget" /></div>
+      <div class="field"><label>College Target (min)</label><input type="number" id="setColTarget" /></div>
+      <div class="field"><label>Day Rollover Hr (0–6)</label><input type="number" min="0" max="6" id="setRollover" /></div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn" id="saveSettingsBtn">Save Settings</button>
+      <button class="btn btn-outline" id="exportJsonBtn">⬇ Export JSON</button>
+      <label class="btn btn-outline" style="cursor:pointer;">⬆ Import JSON<input type="file" id="importJsonInput" accept=".json" hidden /></label>
+      <button class="btn btn-accent" id="resetDataBtn">Reset All</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER MODAL -->
+<div class="modal-backdrop" id="chapterModal">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title" id="chapterModalTitle">Add Chapter</h3>
+      <button class="icon-btn" id="closeChapterModalBtn">✕</button>
+    </div>
+    <input type="hidden" id="editChapId" />
+    <div class="field"><label>Section</label>
+      <select id="editChapSec">
+        <option value="fast">FAST-NUCES Karachi</option>
+        <option value="iba">IBA Karachi Round 2</option>
+        <option value="biek">BIEK HSC Part-II</option>
+      </select>
+    </div>
+    <div class="field"><label>Subject</label><input type="text" id="editChapSubject" placeholder="e.g., Advanced Math" /></div>
+    <div class="field"><label>Chapter / Topic Title</label><input type="text" id="editChapTitle" placeholder="e.g., Trigonometry" /></div>
+    <div class="field"><label>Subtopics</label><textarea id="editChapSubtopics" rows="2"></textarea></div>
+    <div class="grid-2">
+      <div class="field"><label>Suggested Time</label><input type="text" id="editChapDuration" placeholder="60m concept + 45m MCQs" /></div>
+      <div class="field"><label>Free Resource</label><input type="text" id="editChapResource" placeholder="Sir Hashim Zia / Mathflix" /></div>
+    </div>
+    <div class="field"><label>How to Practice</label><input type="text" id="editChapPractice" placeholder="Timed MCQ drills + error log" /></div>
+    <div class="grid-2">
+      <div class="field"><label>Status</label>
+        <select id="editChapStatus">
+          <option>Not Started</option><option>In Progress</option><option>Weak</option><option>Strong</option><option>Done</option>
+        </select>
+      </div>
+      <div class="field"><label>Quick Notes</label><input type="text" id="editChapNotes" placeholder="Weak formula / reminder" /></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button class="btn btn-outline" id="cancelChapterBtn">Cancel</button>
+      <button class="btn" id="saveChapterBtn">Save Chapter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'exampulse_2027_v1';
+  const RING_CIRC = 182.2;
+
+  const THEMES = [
+    { id: 'indigo', name: 'Electric Indigo', colors: ['#4f46e5', '#10b981', '#f43f5e'] },
+    { id: 'ocean',  name: 'Ocean Sunset',    colors: ['#0d9488', '#2563eb', '#f97316'] },
+    { id: 'forest', name: 'Forest Mint',     colors: ['#059669', '#4d7c0f', '#d97706'] },
+    { id: 'berry',  name: 'Berry Pop',       colors: ['#db2777', '#7e22ce', '#0284c7'] },
+    { id: 'citrus', name: 'Solar Citrus',    colors: ['#d97706', '#334155', '#65a30d'] },
+    { id: 'sakura', name: 'Sakura Breeze',   colors: ['#f43f5e', '#8b5cf6', '#14b8a6'] }
+  ];
+
+  const QUOTES = [
+    "Discipline is doing the ugly chapter even when motivation didn't show up.",
+    "One timed MCQ set today saves ten panicked guesses on test day.",
+    "Your future BSCS seat is built in 45-minute distraction-free blocks.",
+    "Stop re-reading solved notes. Pick up the pen and solve cold.",
+    "Weak topics don't vanish by hoping—they vanish by error logs.",
+    "Protect your 4-hour block like it's the actual exam.",
+    "Accuracy beats speed until accuracy becomes automatic.",
+    "Negative marking punishes ego. Skip smart, score higher.",
+    "You don't need a coaching center when you have consistency and Wi-Fi.",
+    "Every 15 minutes of active recall beats an hour of passive watching.",
+    "Small daily outputs compound into massive July aggregates.",
+    "Treat today's mistakes like free marks for test day.",
+    "No zero days. Even 60 honest minutes keep the engine warm.",
+    "Concepts first, shortcuts second, speed third.",
+    "A blank rough page and a timer tell the truth every single time.",
+    "Focus is a muscle—stop checking your phone between questions.",
+    "Finish the hard topic before checking WhatsApp.",
+    "If a formula feels fuzzy, derive it once and own it forever.",
+    "Champions log their boring Tuesdays.",
+    "Your competition is tired of practicing. That's your advantage.",
+    "Mock tests are mirrors, not verdicts. Fix what they reflect.",
+    "Don't chase perfection—chase one point higher than yesterday.",
+    "Show up at the desk even if your brain says 'tomorrow'.",
+    "Tomorrow is where dreams lose momentum. Solve five MCQs now.",
+    "Self-study builds thinkers; spoon-feeding builds dependants.",
+    "Master Trigonometry once and Calculus stops looking scary.",
+    "Clarity comes from doing problems, not thinking about doing them.",
+    "Keep the streak alive—future Uzair will thank present Uzair.",
+    "Write your error down or you'll repeat it in July.",
+    "Slow down on reading the question; speed up on the algebra.",
+    "Ten focused problems beat fifty half-asleep ones.",
+    "Your routine is your superpower.",
+    "Late-night quiet hours are gold—don't trade them for scrolling.",
+    "BIEK marks matter, entry-test marks open the door. Balance both.",
+    "Stay calm, breathe, calculate, double-check signs.",
+    "Every green square on your heatmap is proof you keep promises.",
+    "You're one solid month of consistency away from a totally different score.",
+    "Confidence isn't loud—it's knowing you already practiced this type.",
+    "Cut out zero-return busywork. Test yourself.",
+    "A weak chapter today is just an unvisited strong chapter.",
+    "Build momentum first; intensity follows.",
+    "Don't wait to feel ready. Start the timer.",
+    "If you can explain it simply, you own the marks.",
+    "Hard choices now, easy choices in Fall 2027.",
+    "Respect the clock—both daily and in the exam hall.",
+    "No one else will take the FAST or IBA test for you. Train solo, win loud.",
+    "Make your rough work neat enough to catch sign errors.",
+    "One more revision round turns guesswork into instinct.",
+    "Turn anxiety into a checklist.",
+    "Do the math without the calculator until your brain trusts itself.",
+    "Read the question twice before touching the options.",
+    "Consistency beats intensity nine times out of ten.",
+    "Keep your head down and let July's merit list talk.",
+    "A missed day is a hiccup; a missed week is a habit. Recover fast.",
+    "The desk doesn't care about moods—only minutes.",
+    "Every strong coder started by refusing to quit on hard problems.",
+    "Measure progress by problems solved, not tabs opened.",
+    "Take your breaks cleanly, then return like clockwork.",
+    "Trust your self-study system.",
+    "One chapter flipped from Weak to Strong is worth a gold badge.",
+    "Stay hungry, stay structured, keep executing."
+  ];
+
+  const DEFAULT_SYLLABUS = [
+    // FAST-NUCES Karachi
+    { id:'f1', sec:'fast', subject:'Advanced Math', title:'Trigonometry', subtopics:'Identities, Allied Angles, Inverse Trig, Trig Equations, Heights & Distances', duration:'60m concept + 45m MCQs', resource:'Sir Hashim Zia / Mathflix', practice:'Timed MCQ drills + formula sheet', status:'Weak', notes:'', flippedFromWeak:false },
+    { id:'f2', sec:'fast', subject:'Advanced Math', title:'Calculus', subtopics:'Limits & Continuity, Differentiation (Chain/Product/Quotient/Implicit), Applications, Integration', duration:'60m + 45m MCQs', resource:'Sir Hashim Zia / PTB Ch. 1–3', practice:'25–30 MCQs/topic with -0.25 discipline', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f3', sec:'fast', subject:'Advanced Math', title:'Conic Sections & Analytic Geometry', subtopics:'Straight Lines, Circles, Parabola, Ellipse, Hyperbola', duration:'60m + 45m MCQs', resource:'Mathflix / PTB Ch. 4 & 6', practice:'Sketch-first shortcuts + equation matching', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f4', sec:'fast', subject:'Advanced Math', title:'Vectors & Matrices / Determinants', subtopics:'Dot/Cross product, Projections, Matrix inverses, Cramer’s rule', duration:'45m + 30m MCQs', resource:'PTB PDF + YouTube', practice:'Shortcut elimination drills', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f5', sec:'fast', subject:'Advanced Math', title:'Algebra, Sequences & Probability', subtopics:'Quadratics, Complex Numbers, P&C, Binomial Theorem, AP/GP/HP', duration:'45m + 45m MCQs', resource:'Sir Hashim Zia', practice:'Speed rounds (60 sec/MCQ)', status:'In Progress', notes:'', flippedFromWeak:false },
+    { id:'f6', sec:'fast', subject:'Basic Math', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Averages, Time/Speed/Distance, Work & Pipes, Profit/Loss, Age', duration:'40m + 40m MCQs', resource:'YouTube Basic Math playlists', practice:'Mental math, no calculator', status:'In Progress', notes:'', flippedFromWeak:false },
+    { id:'f7', sec:'fast', subject:'Analytical / IQ', title:'Pattern & Logic Puzzles', subtopics:'Number/Letter Series, Coding-Decoding, Blood Relations, Directions, Seating, Odd-One-Out', duration:'30m + 30m MCQs', resource:'Free IQ MCQ banks', practice:'Time-boxed pattern spotting', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f8', sec:'fast', subject:'English', title:'Vocab, Grammar & Comprehension', subtopics:'Synonyms/Antonyms, Sentence Correction, Prepositions, Analogies, Reading', duration:'30m + 25m MCQs', resource:'Free English MCQ banks', practice:'Daily 15m vocab + 10m grammar drill', status:'Not Started', notes:'', flippedFromWeak:false },
+    // IBA Karachi Round 2
+    { id:'i1', sec:'iba', subject:'Mathematics (/180)', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Rates, Mixtures, Interest', duration:'45m + 45m timed', resource:'IBA past papers + Mathflix', practice:'No-calculator speed sets', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i2', sec:'iba', subject:'Mathematics (/180)', title:'Algebra & Functions', subtopics:'Linear/Quadratic, Inequalities, Absolute Value, Exponents, Logs, Functions', duration:'45m + 45m timed', resource:'Khan Academy / YouTube', practice:'Solve without skipping edge cases', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i3', sec:'iba', subject:'Mathematics (/180)', title:'Geometry & Coordinate Geometry', subtopics:'Triangles, Circles, Polygons, Area/Volume, Slopes, Lines', duration:'45m + 35m timed', resource:'PTB + past papers', practice:'Diagram-first estimation', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i4', sec:'iba', subject:'Mathematics (/180)', title:'Counting, Probability & Data Interpretation', subtopics:'P&C, Charts/Tables, Mean/Median', duration:'40m + 35m timed', resource:'Free MCQ banks', practice:'Timed chart-reading sets', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i5', sec:'iba', subject:'Mathematics (/180)', title:'Advanced / Pre-Calculus Basics', subtopics:'Trig basics, Sequences, Matrices, Sets', duration:'40m + 30m timed', resource:'Sir Hashim Zia', practice:'Concept + IBA-style tricky MCQs', status:'Weak', notes:'', flippedFromWeak:false },
+    { id:'i6', sec:'iba', subject:'English (/180)', title:'Reading Comprehension & Inference', subtopics:'Main idea, tone mapping, inference questions', duration:'30m daily', resource:'Editorials + IBA past papers', practice:'Main idea + tone mapping', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i7', sec:'iba', subject:'English (/180)', title:'Sentence Correction & Grammar', subtopics:'Modifiers, tenses, subject-verb agreement', duration:'25m', resource:'Free grammar drills', practice:'Error-spotting log', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i8', sec:'iba', subject:'English (/180)', title:'Vocabulary & Contextual Usage', subtopics:'Synonyms, roots, high-frequency words', duration:'20m', resource:'Daily flash/root lists', practice:'Active recall sentences', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i9', sec:'iba', subject:'English (/180)', title:'Cloze Passages & Para-Jumbles', subtopics:'Coherence, transition clues', duration:'25m', resource:'IBA past papers', practice:'Transition-word clues', status:'Not Started', notes:'', flippedFromWeak:false },
+    // BIEK HSC Part-II
+    { id:'b1', sec:'biek', subject:'Mathematics', title:'Ch. 1–3: Functions, Limits & Straight Line', subtopics:'Functions & Limits, The Straight Line, General Equations', duration:'60m concept + 45m written', resource:'College notes + YouTube + BIEK past papers', practice:'Step-by-step full written derivations', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b2', sec:'biek', subject:'Mathematics', title:'Ch. 4–5: Differentiability & Calculus Apps', subtopics:'Differentiability, Applications of Differential Calculus', duration:'60m concept + 45m written', resource:'College notes + YouTube', practice:'Full board-style written steps', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b3', sec:'biek', subject:'Mathematics', title:'Ch. 6–7: Integration, Conics & Vectors', subtopics:'Antiderivatives, Circle, Parabola/Ellipse/Hyperbola, Vectors', duration:'60m concept + 45m written', resource:'College notes + BIEK past papers', practice:'Neat derivation & diagrams', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b4', sec:'biek', subject:'Statistics', title:'Central Tendency, Dispersion & Probability', subtopics:'Mean/Median/Mode, SD/Variance, Binomial/Normal', duration:'45m + 40m numericals', resource:'College notes + YouTube', practice:'Neat formula + table presentation', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b5', sec:'biek', subject:'Statistics', title:'Sampling, Correlation, Index & Time Series', subtopics:'Estimation, Regression, Index Numbers, Time Series', duration:'45m + 40m numericals', resource:'College notes + YouTube', practice:'Past paper numerical drills', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b6', sec:'biek', subject:'Computer Science', title:'C/C++ Programming & Data Structures', subtopics:'Programming Fundamentals, Arrays, Functions', duration:'45m + 30m coding/short Qs', resource:'CodeWithHarry + BIEK past papers', practice:'Dry-run code & short Qs', status:'In Progress', notes:'', flippedFromWeak:false },
+    { id:'b7', sec:'biek', subject:'Computer Science', title:'Logic Gates, Database & Networking/OS', subtopics:'Boolean Algebra, SQL Basics, Networking & OS concepts', duration:'45m + 30m short Qs', resource:'BIEK past papers + YouTube', practice:'Diagram & truth-table practice', status:'Not Started', notes:'', flippedFromWeak:false }
+  ];
+
+  function defaultState() {
+    return {
+      settings: {
+        theme: 'indigo',
+        mode: 'light',
+        biekStart: '2027-04-01',
+        biekDate: '2027-05-15',
+        fastDate: '2027-07-05',
+        ibaDate: '2027-07-15',
+        matricPct: 65.55,
+        hscPct: 66.18,
+        matricW: 10,
+        hscW: 40,
+        vacTarget: 240,
+        colTarget: 150,
+        rolloverHour: 4
+      },
+      studyMode: 'vacation', // 'vacation' | 'college'
+      phaseOverride: 'auto', // 'auto' | 'entry' | 'biek'
+      quoteOffset: 0,
+      syllabus: JSON.parse(JSON.stringify(DEFAULT_SYLLABUS)),
+      logs: {}, // { 'YYYY-MM-DD': minutes }
+      mocks: [], // { id, type:'FAST'|'IBA', date, scoreLabel, pctOrTotal, detail, beatTarget }
+      unlockedBadges: []
+    };
+  }
+
+  let state = loadState();
+  let activeSyllabusSec = 'fast';
+  let activeWrappedMode = 'month';
+  let undoCallback = null;
+  let toastTimer = null;
+
+  // Timer state
+  let timerFocusMin = 25, timerBreakMin = 5;
+  let timerPhase = 'focus'; // 'focus' | 'break'
+  let timerRemainingSec = 25 * 60;
+  let timerRunning = false;
+  let timerInterval = null;
+  let timerElapsedFocusSec = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed, {
+        settings: Object.assign(defaultState().settings, parsed.settings || {})
+      });
+    } catch { return defaultState(); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  // Date helper honoring rollover hour
+  function getStudyDateKey(date = new Date()) {
+    const d = new Date(date.getTime());
+    d.setHours(d.getHours() - (Number(state.settings.rolloverHour) || 0));
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function addDaysKey(key, delta) {
+    const [y, m, d] = key.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  }
+  function getActiveTargetMin() {
+    return state.studyMode === 'vacation' ? Number(state.settings.vacTarget) : Number(state.settings.colTarget);
+  }
+  function getEffectivePhase() {
+    if (state.phaseOverride !== 'auto') return state.phaseOverride;
+    const today = getStudyDateKey();
+    if (today >= state.settings.biekStart && today <= state.settings.biekDate) return 'biek';
+    return 'entry';
+  }
+  function fmtMin(m) {
+    m = Math.round(m || 0);
+    const h = Math.floor(m / 60), r = m % 60;
+    if (h === 0) return `${r}m`;
+    if (r === 0) return `${h}h`;
+    return `${h}h ${r}m`;
+  }
+  function showToast(msg, onUndo = null) {
+    const el = document.getElementById('toast');
+    const btn = document.getElementById('toastUndoBtn');
+    document.getElementById('toastMsg').textContent = msg;
+    undoCallback = onUndo;
+    btn.style.display = onUndo ? 'inline-flex' : 'none';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); undoCallback = null; }, 4500);
+  }
+  document.getElementById('toastUndoBtn').addEventListener('click', () => {
+    if (undoCallback) { undoCallback(); undoCallback = null; }
+    document.getElementById('toast').classList.remove('show');
+  });
+
+  // Confetti (lightweight canvas)
+  function fireConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    const ctx = c.getContext('2d');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const colors = ['#4f46e5','#10b981','#f43f5e','#f59e0b','#0ea5e9','#a855f7'];
+    const parts = Array.from({ length: 70 }, () => ({
+      x: c.width / 2, y: c.height * 0.35,
+      vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 1) * 10,
+      size: 4 + Math.random() * 5, color: colors[Math.floor(Math.random()*colors.length)], life: 65
+    }));
+    function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      let alive = false;
+      parts.forEach(p => {
+        if (p.life <= 0) return;
+        alive = true;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      if (alive) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, c.width, c.height);
+    }
+    tick();
+  }
+
+  // Theme application
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.settings.theme);
+    document.documentElement.setAttribute('data-mode', state.settings.mode);
+    document.getElementById('modeToggleBtn').textContent = state.settings.mode === 'light' ? '🌙' : '☀️';
+  }
+
+  // Streaks & stats
+  function calcStreaks() {
+    const today = getStudyDateKey();
+    let current = 0;
+    let cursor = today;
+    if ((state.logs[cursor] || 0) < 60) cursor = addDaysKey(cursor, -1);
+    while ((state.logs[cursor] || 0) >= 60) {
+      current++;
+      cursor = addDaysKey(cursor, -1);
+    }
+    const keys = Object.keys(state.logs).sort();
+    let best = 0, run = 0, prev = null;
+    keys.forEach(k => {
+      if ((state.logs[k] || 0) >= 60) {
+        if (prev && addDaysKey(prev, 1) === k) run++; else run = 1;
+        if (run > best) best = run;
+        prev = k;
+      } else { run = 0; prev = null; }
+    });
+    return { current, best };
+  }
+  function getTotalMinutes() {
+    return Object.values(state.logs).reduce((a, b) => a + (Number(b) || 0), 0);
+  }
+  function getSyllabusStats() {
+    const total = state.syllabus.length;
+    const done = state.syllabus.filter(c => c.status === 'Done').length;
+    const flipped = state.syllabus.filter(c => c.flippedFromWeak && (c.status === 'Strong' || c.status === 'Done')).length;
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0, flipped };
+  }
+
+  // Badges
+  const BADGES = [
+    { id:'s3',  tier:'Bronze',   name:'3-Day Spark',        desc:'3-day streak (60m+)', check: (ctx) => ctx.bestStreak >= 3 },
+    { id:'s7',  tier:'Silver',   name:'Weekly Warrior',     desc:'7-day streak',        check: (ctx) => ctx.bestStreak >= 7 },
+    { id:'s21', tier:'Gold',     name:'Habit Forged',       desc:'21-day streak',       check: (ctx) => ctx.bestStreak >= 21 },
+    { id:'s50', tier:'Platinum', name:'Unstoppable',        desc:'50-day streak',       check: (ctx) => ctx.bestStreak >= 50 },
+    { id:'h10', tier:'Bronze',   name:'10 Hours In',        desc:'Log 10 study hours',  check: (ctx) => ctx.totalHrs >= 10 },
+    { id:'h50', tier:'Silver',   name:'50-Hour Club',       desc:'Log 50 study hours',  check: (ctx) => ctx.totalHrs >= 50 },
+    { id:'h120',tier:'Gold',     name:'Century Grinder',    desc:'Log 120 study hours', check: (ctx) => ctx.totalHrs >= 120 },
+    { id:'w1',  tier:'Bronze',   name:'Gap Closer',         desc:'1 Weak → Strong',     check: (ctx) => ctx.flipped >= 1 },
+    { id:'w3',  tier:'Gold',     name:'Weakness Slayer',    desc:'3 Weak → Strong',     check: (ctx) => ctx.flipped >= 3 },
+    { id:'m1',  tier:'Bronze',   name:'First Mock Logged',  desc:'Log 1 mock test',     check: (ctx) => ctx.mocks >= 1 },
+    { id:'mt',  tier:'Platinum', name:'Target Beaten',      desc:'Beat a safe target',  check: (ctx) => ctx.beatTarget },
+    { id:'sy50',tier:'Silver',   name:'Halfway Syllabus',   desc:'50% syllabus Done',   check: (ctx) => ctx.sylPct >= 50 }
+  ];
+
+  function checkAndRenderBadges(silent = false) {
+    const st = calcStreaks();
+    const sy = getSyllabusStats();
+    const ctx = {
+      bestStreak: st.best,
+      totalHrs: getTotalMinutes() / 60,
+      flipped: sy.flipped,
+      mocks: state.mocks.length,
+      beatTarget: state.mocks.some(m => m.beatTarget),
+      sylPct: sy.pct
+    };
+    let newlyUnlocked = [];
+    BADGES.forEach(b => {
+      if (b.check(ctx) && !state.unlockedBadges.includes(b.id)) {
+        state.unlockedBadges.push(b.id);
+        newlyUnlocked.push(b.name);
+      }
+    });
+    if (newlyUnlocked.length && !silent) {
+      saveState();
+      fireConfetti();
+      showToast(`🏆 Unlocked: ${newlyUnlocked[0]}!`);
+    }
+    const grid = document.getElementById('badgeGrid');
+    grid.innerHTML = BADGES.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : ''}">
+        <div class="badge-tier tier-${b.tier.toLowerCase()}">${b.tier}</div>
+        <div style="font-weight:800;font-size:13px;margin:4px 0;">${ok ? '🏅 ' : '🔒 '}${b.name}</div>
+        <div class="muted">${b.desc}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('badgeCountPill').textContent = `${state.unlockedBadges.length} / ${BADGES.length} Unlocked`;
+  }
+
+  // Render Dashboard
+  function renderDashboard() {
+    const phase = getEffectivePhase();
+    const badge = document.getElementById('activePhaseBadge');
+    const hint = document.getElementById('phaseHint');
+    if (phase === 'biek') {
+      badge.textContent = 'BIEK BOARD FOCUS';
+      hint.textContent = `Board window: ${state.settings.biekStart} → ${state.settings.biekDate}`;
+    } else {
+      badge.textContent = 'ENTRY-TEST FOCUS';
+      hint.textContent = 'Targeting FAST-NUCES & IBA Karachi Round 2 (Fall 2027)';
+    }
+    document.getElementById('studyModeToggle').textContent =
+      state.studyMode === 'vacation' ? `Vacation: ${fmtMin(state.settings.vacTarget)}` : `College: ${fmtMin(state.settings.colTarget)}`;
+    document.getElementById('focusOverrideBtn').textContent =
+      state.phaseOverride === 'auto' ? 'Auto Phase' : (state.phaseOverride === 'biek' ? 'Force: BIEK' : 'Force: Entry');
+
+    // Countdowns
+    const exams = [
+      { id:'biek', label:'BIEK HSC-II Boards', date: state.settings.biekDate, focus: phase === 'biek' },
+      { id:'fast', label:'FAST-NUCES Karachi', date: state.settings.fastDate, focus: phase === 'entry' },
+      { id:'iba',  label:'IBA Round 2 Test',   date: state.settings.ibaDate,  focus: phase === 'entry' }
+    ];
+    const now = Date.now();
+    document.getElementById('countdownGrid').innerHTML = exams.map(ex => {
+      const target = new Date(ex.date + 'T09:00:00').getTime();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      return `<div class="countdown-box ${ex.focus ? 'is-focus' : ''}">
+        <div class="countdown-label">${ex.label}</div>
+        <div class="countdown-days">${days}d</div>
+        <div class="countdown-sub">${hrs}h ${mins}m left • ${ex.date}</div>
+      </div>`;
+    }).join('');
+
+    // Quote
+    const todayKey = getStudyDateKey();
+    const seed = todayKey.split('-').reduce((acc, n) => acc * 31 + Number(n), 7);
+    const qIdx = (seed + state.quoteOffset) % QUOTES.length;
+    document.getElementById('dailyQuoteText').textContent = `“${QUOTES[qIdx]}”`;
+    document.getElementById('dailyQuoteMeta').textContent = `Daily Quote #${qIdx + 1} of ${QUOTES.length}`;
+
+    // Rings
+    const sy = getSyllabusStats();
+    document.getElementById('syllabusPct').textContent = `${sy.pct}%`;
+    document.getElementById('syllabusCountText').textContent = `${sy.done} / ${sy.total} chapters`;
+    document.getElementById('syllabusRing').style.strokeDashoffset = RING_CIRC * (1 - sy.pct / 100);
+
+    const todayMin = state.logs[todayKey] || 0;
+    const targetMin = getActiveTargetMin();
+    const tPct = Math.min(100, targetMin ? Math.round((todayMin / targetMin) * 100) : 0);
+    document.getElementById('todayHoursVal').textContent = fmtMin(todayMin);
+    document.getElementById('todayTargetLabel').textContent = `of ${fmtMin(targetMin)} target`;
+    document.getElementById('todayRing').style.strokeDashoffset = RING_CIRC * (1 - tPct / 100);
+    const st = calcStreaks();
+    document.getElementById('streakMini').textContent = `🔥 ${st.current}-day streak`;
+
+    // Today's Smart Plan
+    const pool = state.syllabus.filter(c => phase === 'biek' ? c.sec === 'biek' : (c.sec === 'fast' || c.sec === 'iba'));
+    const prio = { 'Weak': 0, 'In Progress': 1, 'Not Started': 2, 'Strong': 3, 'Done': 4 };
+    const picked = [...pool].sort((a, b) => prio[a.status] - prio[b.status]).slice(0, 4);
+    document.getElementById('todayPlanSubtitle').textContent =
+      `${phase === 'biek' ? 'BIEK written priority' : 'Entry-test MCQ priority'} • Target: ${fmtMin(targetMin)}`;
+    document.getElementById('todayPlanList').innerHTML = picked.map(c => `
+      <div class="plan-item ${c.status === 'Done' ? 'done' : ''}">
+        <div>
+          <div style="font-weight:800;font-size:13px;">${c.title} <span class="muted">(${c.sec.toUpperCase()} • ${c.subject})</span></div>
+          <div class="plan-meta">
+            <span class="chip">${c.duration}</span>
+            <span class="chip">${c.resource}</span>
+            <span class="chip">${c.practice}</span>
+          </div>
+        </div>
+        <button class="btn btn-sm ${c.status === 'Done' ? 'btn-outline' : 'btn-secondary'}" data-toggle-done="${c.id}">
+          ${c.status === 'Done' ? 'Done ✓' : 'Mark Done'}
+        </button>
+      </div>
+    `).join('') || '<div class="muted">No chapters in this section yet.</div>';
+  }
+
+  // Render Syllabus
+  function renderSyllabus() {
+    const q = document.getElementById('syllabusSearch').value.trim().toLowerCase();
+    const sf = document.getElementById('syllabusStatusFilter').value;
+    const list = state.syllabus.filter(c => {
+      if (c.sec !== activeSyllabusSec) return false;
+      if (sf !== 'all' && c.status !== sf) return false;
+      if (q && !(c.title + ' ' + c.subtopics + ' ' + c.subject).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const groups = {};
+    list.forEach(c => { (groups[c.subject] = groups[c.subject] || []).push(c); });
+    const container = document.getElementById('syllabusContainer');
+    const subjects = Object.keys(groups);
+    if (!subjects.length) {
+      container.innerHTML = `<div class="card muted">No matching chapters found.</div>`;
+      return;
+    }
+    container.innerHTML = subjects.map(sub => {
+      const items = groups[sub];
+      const done = items.filter(i => i.status === 'Done').length;
+      const pct = Math.round((done / items.length) * 100);
+      return `<div class="card subject-block">
+        <div class="subject-header">
+          <div>
+            <h3 class="card-title">${sub}</h3>
+            <div class="muted">${done}/${items.length} done (${pct}%)</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-complete-sub="${encodeURIComponent(sub)}">✓ Complete Remaining</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:var(--secondary);"></div></div>
+        ${items.map(c => {
+          const stClass = c.status === 'Weak' ? 'chip-weak' : c.status === 'In Progress' ? 'chip-progress' : c.status === 'Strong' ? 'chip-strong' : c.status === 'Done' ? 'chip-done' : '';
+          return `<div class="chapter-card">
+            <div class="chapter-top">
+              <div>
+                <p class="chapter-title">${c.title}</p>
+                <div class="chapter-sub">${c.subtopics}</div>
+              </div>
+              <span class="chip ${stClass}">${c.status}</span>
+            </div>
+            <div class="plan-meta">
+              <span class="chip">⏱ ${c.duration}</span>
+              <span class="chip">🎥 ${c.resource}</span>
+              <span class="chip">🎯 ${c.practice}</span>
+            </div>
+            ${c.notes ? `<div class="muted" style="margin-top:6px;">📝 ${c.notes}</div>` : ''}
+            <div class="chapter-controls">
+              <select data-status-id="${c.id}">
+                ${['Not Started','In Progress','Weak','Strong','Done'].map(s => `<option ${c.status===s?'selected':''}>${s}</option>`).join('')}
+              </select>
+              <button class="btn btn-outline btn-sm" data-edit-id="${c.id}">Edit</button>
+              <button class="btn btn-outline btn-sm" style="color:var(--accent);" data-del-id="${c.id}">Delete</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }).join('');
+  }
+
+  // Render Heatmap & Logs
+  function renderLogs() {
+    const today = getStudyDateKey();
+    const target = getActiveTargetMin();
+    const grid = document.getElementById('heatmapGrid');
+    const cells = [];
+    for (let i = 83; i >= 0; i--) {
+      const k = addDaysKey(today, -i);
+      const mins = state.logs[k] || 0;
+      let lvl = '';
+      if (mins >= target && target > 0) lvl = 'heat-4';
+      else if (mins >= target * 0.75) lvl = 'heat-3';
+      else if (mins >= 60) lvl = 'heat-2';
+      else if (mins > 0) lvl = 'heat-1';
+      cells.push(`<div class="heat-cell ${lvl}" title="${k}: ${fmtMin(mins)}"></div>`);
+    }
+    grid.innerHTML = cells.join('');
+    const st = calcStreaks();
+    document.getElementById('streakSummaryText').textContent = `Current: ${st.current}d • Best: ${st.best}d • Min 60m keeps streak alive`;
+    document.getElementById('rolloverInfoChip').textContent = `Rollover: ${state.settings.rolloverHour}:00 AM`;
+
+    const recentKeys = Object.keys(state.logs).sort().reverse().slice(0, 10);
+    document.getElementById('recentLogsList').innerHTML = recentKeys.length
+      ? recentKeys.map(k => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;">
+          <span>${k}</span><strong>${fmtMin(state.logs[k])}</strong>
+        </div>`).join('')
+      : '<div class="muted">No study sessions logged yet. Start the timer or tap +15m!</div>';
+  }
+
+  function addStudyMinutes(mins, label) {
+    mins = Math.round(Number(mins) || 0);
+    if (mins <= 0) return;
+    const key = getStudyDateKey();
+    const prev = state.logs[key] || 0;
+    state.logs[key] = prev + mins;
+    saveState();
+    renderDashboard();
+    renderLogs();
+    renderWrapped();
+    checkAndRenderBadges();
+    showToast(`Logged ${fmtMin(mins)}${label ? ' (' + label + ')' : ''} for ${key}`, () => {
+      state.logs[key] = prev;
+      saveState();
+      renderDashboard(); renderLogs(); renderWrapped(); checkAndRenderBadges(true);
+    });
+  }
+
+  // Timer
+  function updateTimerUI() {
+    const m = Math.floor(timerRemainingSec / 60);
+    const s = timerRemainingSec % 60;
+    document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    document.getElementById('timerPhaseLabel').textContent = timerPhase === 'focus' ? 'Focus Session' : 'Break Time';
+    document.getElementById('timerStartPauseBtn').textContent = timerRunning ? '⏸ Pause' : '▶ Start';
+  }
+  function tickTimer() {
+    if (timerRemainingSec > 0) {
+      timerRemainingSec--;
+      if (timerPhase === 'focus') timerElapsedFocusSec++;
+      updateTimerUI();
+    } else {
+      clearInterval(timerInterval); timerRunning = false;
+      if (timerPhase === 'focus') {
+        const loggedMin = Math.max(1, Math.round(timerElapsedFocusSec / 60) || timerFocusMin);
+        timerElapsedFocusSec = 0;
+        addStudyMinutes(loggedMin, 'Focus Timer');
+        timerPhase = 'break';
+        timerRemainingSec = timerBreakMin * 60;
+      } else {
+        timerPhase = 'focus';
+        timerRemainingSec = timerFocusMin * 60;
+        showToast('Break complete! Ready for the next focus block.');
+      }
+      updateTimerUI();
+    }
+  }
+
+  // Calculators (Instant auto-update)
+  function updateCalculators() {
+    const mPct = Number(state.settings.matricPct) || 0;
+    const hPct = Number(state.settings.hscPct) || 0;
+    const mW = Number(state.settings.matricW) || 10;
+    const hW = Number(state.settings.hscW) || 40;
+    const tW = Math.max(0, 100 - mW - hW);
+    const acadMerit = (mPct * (mW / 100)) + (hPct * (hW / 100));
+    document.getElementById('fastMeritPill').textContent = `Academic Merit: ${acadMerit.toFixed(2)} / ${mW + hW}`;
+
+    const fc = Number(document.getElementById('fastCorrect').value) || 0;
+    const fw = Number(document.getElementById('fastWrong').value) || 0;
+    const ft = Math.max(1, Number(document.getElementById('fastTotal').value) || 100);
+    const net = Math.max(0, fc - fw * 0.25);
+    const testPct = Math.min(100, (net / ft) * 100);
+    const agg = acadMerit + testPct * (tW / 100);
+
+    document.getElementById('fastNetScore').textContent = `${net.toFixed(2)} / ${ft}`;
+    document.getElementById('fastTestPct').textContent = `${testPct.toFixed(2)}%`;
+    document.getElementById('fastAggregate').textContent = `${agg.toFixed(2)}%`;
+
+    const fastTargets = [
+      { name:'BSCS (Safe ~78%)', req:78, color:'var(--primary)' },
+      { name:'BSAI (Safe ~73%)', req:73, color:'var(--secondary)' },
+      { name:'BSDS (Safe ~72%)', req:72, color:'var(--accent)' }
+    ];
+    document.getElementById('fastTargetsBox').innerHTML = fastTargets.map(t => {
+      const gap = (testPct - t.req).toFixed(1);
+      const pct = Math.min(100, Math.max(0, (testPct / t.req) * 100));
+      return `<div style="margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+          <span>${t.name}</span>
+          <span>${gap >= 0 ? '✅ +' + gap + '% above' : gap + '% to target'}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${t.color};"></div></div>
+      </div>`;
+    }).join('');
+
+    // IBA
+    const im = Math.max(0, Math.min(180, Number(document.getElementById('ibaMath').value) || 0));
+    const ie = Math.max(0, Math.min(180, Number(document.getElementById('ibaEng').value) || 0));
+    const tot = im + ie;
+    document.getElementById('ibaTotalScore').textContent = `${tot} / 360`;
+    document.getElementById('ibaMathStatus').textContent = `${im}/180 ${im>=104?'🟢 Safe':im>=88?'🟡 Min Pass':'🔴 Below'}`;
+    document.getElementById('ibaEngStatus').textContent  = `${ie}/180 ${ie>=104?'🟢 Safe':ie>=88?'🟡 Min Pass':'🔴 Below'}`;
+    const pill = document.getElementById('ibaStatusPill');
+    if (im >= 104 && ie >= 104 && tot >= 228) { pill.textContent = 'Safe BSCS Zone'; pill.className = 'chip chip-done'; }
+    else if (im >= 88 && ie >= 88 && tot >= 204) { pill.textContent = 'Direct Cut-off Met'; pill.className = 'chip chip-progress'; }
+    else { pill.textContent = 'Below Cut-off'; pill.className = 'chip chip-weak'; }
+
+    document.getElementById('ibaTargetsBox').innerHTML = `
+      <div style="margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+          <span>Direct Minimum (204/360)</span><span>${tot >= 204 ? '✅ Cleared' : (tot - 204) + ' pts'}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/204)*100)}%;background:var(--warn);"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+          <span>Safe BSCS Target (232/360)</span><span>${tot >= 232 ? '✅ Safe!' : (tot - 232) + ' pts'}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/232)*100)}%;background:var(--secondary);"></div></div>
+      </div>`;
+  }
+
+  function renderMocks() {
+    const el = document.getElementById('mockHistoryList');
+    if (!state.mocks.length) { el.innerHTML = '<div class="muted">No mocks saved yet. Use the calculators above to save one.</div>'; return; }
+    el.innerHTML = state.mocks.slice().reverse().map(m => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;gap:8px;">
+        <div><strong>${m.type}</strong> • ${m.date} <span class="muted">(${m.detail})</span></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="chip ${m.beatTarget?'chip-done':''}">${m.scoreLabel}</span>
+          <button class="btn btn-outline btn-sm" data-del-mock="${m.id}">✕</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // Wrapped
+  function populateWrappedMonths() {
+    const sel = document.getElementById('wrappedMonthSelect');
+    const months = new Set([getStudyDateKey().slice(0, 7), '2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07']);
+    Object.keys(state.logs).forEach(k => months.add(k.slice(0, 7)));
+    const sorted = Array.from(months).sort();
+    const cur = sel.value || getStudyDateKey().slice(0, 7);
+    sel.innerHTML = sorted.map(m => `<option value="${m}" ${m===cur?'selected':''}>${m}</option>`).join('');
+  }
+  function renderWrapped() {
+    populateWrappedMonths();
+    const sy = getSyllabusStats();
+    const st = calcStreaks();
+    const box = document.getElementById('wrappedContent');
+    if (activeWrappedMode === 'month') {
+      const m = document.getElementById('wrappedMonthSelect').value;
+      const mMins = Object.entries(state.logs).filter(([k]) => k.startsWith(m)).reduce((a, [,v]) => a + v, 0);
+      const activeDays = Object.entries(state.logs).filter(([k,v]) => k.startsWith(m) && v >= 60).length;
+      const mMocks = state.mocks.filter(x => x.date.startsWith(m)).length;
+      box.innerHTML = `
+        <div class="phase-pill" style="background:var(--primary);margin-bottom:8px;display:inline-block;">MONTH-WISE WRAPPED • ${m}</div>
+        <h3 style="margin:0 0 12px;">Muhammad Uzair — Monthly Study Report</h3>
+        <div class="grid-3">
+          <div><div class="stat-big">${fmtMin(mMins)}</div><div class="muted">Hours Logged</div></div>
+          <div><div class="stat-big">${activeDays}d</div><div class="muted">Active 60m+ Days</div></div>
+          <div><div class="stat-big">${mMocks}</div><div class="muted">Mock Tests</div></div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;">
+          <strong>Overall Syllabus:</strong> ${sy.pct}% (${sy.done}/${sy.total}) • <strong>Weak→Strong Flipped:</strong> ${sy.flipped} • <strong>Best Streak:</strong> ${st.best}d
+        </div>`;
+    } else {
+      const totalMins = getTotalMinutes();
+      box.innerHTML = `
+        <div class="phase-pill" style="background:var(--secondary);margin-bottom:8px;display:inline-block;">FINAL FULL-PREP WRAPPED • 2027</div>
+        <h3 style="margin:0 0 12px;">Day 1 to Exam Day — Complete Journey</h3>
+        <div class="grid-3">
+          <div><div class="stat-big">${fmtMin(totalMins)}</div><div class="muted">Total Study Time</div></div>
+          <div><div class="stat-big">${sy.pct}%</div><div class="muted">Syllabus Completed</div></div>
+          <div><div class="stat-big">${st.best}d</div><div class="muted">Best Streak</div></div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;">
+          <strong>Mock Tests Logged:</strong> ${state.mocks.length} • <strong>Badges Unlocked:</strong> ${state.unlockedBadges.length}/${BADGES.length} • <strong>Weak→Strong:</strong> ${sy.flipped}
+        </div>`;
+    }
+  }
+
+  // Settings Modal
+  function openSettings() {
+    document.getElementById('themePickerGrid').innerHTML = THEMES.map(t => `
+      <div class="theme-opt ${state.settings.theme===t.id?'active':''}" data-pick-theme="${t.id}">
+        <div class="swatch-row">${t.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>
+        <span>${t.name}</span>
+      </div>`).join('');
+    document.getElementById('setBiekStart').value = state.settings.biekStart;
+    document.getElementById('setBiekDate').value = state.settings.biekDate;
+    document.getElementById('setFastDate').value = state.settings.fastDate;
+    document.getElementById('setIbaDate').value = state.settings.ibaDate;
+    document.getElementById('setMatricPct').value = state.settings.matricPct;
+    document.getElementById('setHscPct').value = state.settings.hscPct;
+    document.getElementById('setMatricW').value = state.settings.matricW;
+    document.getElementById('setHscW').value = state.settings.hscW;
+    document.getElementById('setVacTarget').value = state.settings.vacTarget;
+    document.getElementById('setColTarget').value = state.settings.colTarget;
+    document.getElementById('setRollover').value = state.settings.rolloverHour;
+    document.getElementById('settingsModal').classList.add('open');
+  }
+
+  // Event Wiring
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.getElementById('modeToggleBtn').addEventListener('click', () => {
+    state.settings.mode = state.settings.mode === 'light' ? 'dark' : 'light';
+    saveState(); applyTheme();
+  });
+  document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+  document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
+  document.getElementById('themePickerGrid').addEventListener('click', (e) => {
+    const opt = e.target.closest('[data-pick-theme]');
+    if (!opt) return;
+    state.settings.theme = opt.dataset.pickTheme;
+    saveState(); applyTheme();
+    document.querySelectorAll('.theme-opt').forEach(o => o.classList.toggle('active', o.dataset.pickTheme === state.settings.theme));
+  });
+  document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+    state.settings.biekStart = document.getElementById('setBiekStart').value || '2027-04-01';
+    state.settings.biekDate = document.getElementById('setBiekDate').value || '2027-05-15';
+    state.settings.fastDate = document.getElementById('setFastDate').value || '2027-07-05';
+    state.settings.ibaDate = document.getElementById('setIbaDate').value || '2027-07-15';
+    state.settings.matricPct = Number(document.getElementById('setMatricPct').value) || 0;
+    state.settings.hscPct = Number(document.getElementById('setHscPct').value) || 0;
+    state.settings.matricW = Number(document.getElementById('setMatricW').value) || 10;
+    state.settings.hscW = Number(document.getElementById('setHscW').value) || 40;
+    state.settings.vacTarget = Number(document.getElementById('setVacTarget').value) || 240;
+    state.settings.colTarget = Number(document.getElementById('setColTarget').value) || 150;
+    state.settings.rolloverHour = Math.max(0, Math.min(6, Number(document.getElementById('setRollover').value) || 0));
+    saveState();
+    document.getElementById('settingsModal').classList.remove('open');
+    renderDashboard(); renderLogs(); updateCalculators(); renderWrapped();
+    showToast('Settings saved!');
+  });
+
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `prepos-backup-${getStudyDateKey()}.json`;
+    a.click();
+    showToast('JSON Backup exported!');
+  });
+  document.getElementById('importJsonInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        state = Object.assign(defaultState(), parsed);
+        saveState(); applyTheme();
+        renderAll();
+        showToast('Backup restored successfully!');
+      } catch { showToast('Invalid JSON backup file.'); }
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById('resetDataBtn').addEventListener('click', () => {
+    if (!confirm('Reset all PrepOS data to defaults?')) return;
+    state = defaultState();
+    saveState(); applyTheme(); renderAll();
+    document.getElementById('settingsModal').classList.remove('open');
+    showToast('Data reset.');
+  });
+
+  document.getElementById('studyModeToggle').addEventListener('click', () => {
+    state.studyMode = state.studyMode === 'vacation' ? 'college' : 'vacation';
+    saveState(); renderDashboard(); renderLogs();
+  });
+  document.getElementById('focusOverrideBtn').addEventListener('click', () => {
+    const order = ['auto', 'entry', 'biek'];
+    state.phaseOverride = order[(order.indexOf(state.phaseOverride) + 1) % order.length];
+    saveState(); renderDashboard();
+  });
+  document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+    state.quoteOffset++;
+    saveState(); renderDashboard();
+  });
+
+  document.getElementById('completeTodayRemainingBtn').addEventListener('click', () => {
+    const phase = getEffectivePhase();
+    const pool = state.syllabus.filter(c => phase === 'biek' ? c.sec === 'biek' : (c.sec === 'fast' || c.sec === 'iba'));
+    const prio = { 'Weak': 0, 'In Progress': 1, 'Not Started': 2, 'Strong': 3, 'Done': 4 };
+    const picked = [...pool].sort((a, b) => prio[a.status] - prio[b.status]).slice(0, 4);
+    const snapshot = picked.map(c => ({ id: c.id, status: c.status, flipped: c.flippedFromWeak }));
+    picked.forEach(c => {
+      if (c.status === 'Weak') c.flippedFromWeak = true;
+      c.status = 'Done';
+    });
+    saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(); renderWrapped();
+    showToast("Today's remaining items marked Done!", () => {
+      snapshot.forEach(s => {
+        const ch = state.syllabus.find(x => x.id === s.id);
+        if (ch) { ch.status = s.status; ch.flippedFromWeak = s.flipped; }
+      });
+      saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(true); renderWrapped();
+    });
+  });
+
+  document.getElementById('todayPlanList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-toggle-done]');
+    if (!btn) return;
+    const ch = state.syllabus.find(c => c.id === btn.dataset.toggleDone);
+    if (!ch) return;
+    const prev = ch.status;
+    if (ch.status !== 'Done' && ch.status === 'Weak') ch.flippedFromWeak = true;
+    ch.status = ch.status === 'Done' ? 'In Progress' : 'Done';
+    saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(); renderWrapped();
+    showToast(`${ch.title} → ${ch.status}`, () => {
+      ch.status = prev; saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(true); renderWrapped();
+    });
+  });
+
+  // Syllabus events
+  document.getElementById('syllabusSectionTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sec]');
+    if (!b) return;
+    activeSyllabusSec = b.dataset.sec;
+    document.querySelectorAll('#syllabusSectionTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderSyllabus();
+  });
+  document.getElementById('syllabusSearch').addEventListener('input', renderSyllabus);
+  document.getElementById('syllabusStatusFilter').addEventListener('change', renderSyllabus);
+
+  document.getElementById('syllabusContainer').addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-status-id]');
+    if (!sel) return;
+    const ch = state.syllabus.find(c => c.id === sel.dataset.statusId);
+    if (!ch) return;
+    if (ch.status === 'Weak' && (sel.value === 'Strong' || sel.value === 'Done')) ch.flippedFromWeak = true;
+    ch.status = sel.value;
+    saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(); renderWrapped();
+  });
+  document.getElementById('syllabusContainer').addEventListener('click', (e) => {
+    const compBtn = e.target.closest('[data-complete-sub]');
+    if (compBtn) {
+      const sub = decodeURIComponent(compBtn.dataset.completeSub);
+      const targets = state.syllabus.filter(c => c.sec === activeSyllabusSec && c.subject === sub && c.status !== 'Done');
+      const snap = targets.map(c => ({ id: c.id, status: c.status, flipped: c.flippedFromWeak }));
+      targets.forEach(c => { if (c.status === 'Weak') c.flippedFromWeak = true; c.status = 'Done'; });
+      saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(); renderWrapped();
+      showToast(`Completed ${sub}!`, () => {
+        snap.forEach(s => { const c = state.syllabus.find(x => x.id === s.id); if (c) { c.status = s.status; c.flippedFromWeak = s.flipped; } });
+        saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(true); renderWrapped();
+      });
+      return;
+    }
+    const delBtn = e.target.closest('[data-del-id]');
+    if (delBtn) {
+      const idx = state.syllabus.findIndex(c => c.id === delBtn.dataset.delId);
+      if (idx === -1) return;
+      const [removed] = state.syllabus.splice(idx, 1);
+      saveState(); renderSyllabus(); renderDashboard();
+      showToast(`Deleted "${removed.title}"`, () => {
+        state.syllabus.splice(idx, 0, removed); saveState(); renderSyllabus(); renderDashboard();
+      });
+      return;
+    }
+    const editBtn = e.target.closest('[data-edit-id]');
+    if (editBtn) {
+      const ch = state.syllabus.find(c => c.id === editBtn.dataset.editId);
+      if (!ch) return;
+      document.getElementById('chapterModalTitle').textContent = 'Edit Chapter';
+      document.getElementById('editChapId').value = ch.id;
+      document.getElementById('editChapSec').value = ch.sec;
+      document.getElementById('editChapSubject').value = ch.subject;
+      document.getElementById('editChapTitle').value = ch.title;
+      document.getElementById('editChapSubtopics').value = ch.subtopics;
+      document.getElementById('editChapDuration').value = ch.duration;
+      document.getElementById('editChapResource').value = ch.resource;
+      document.getElementById('editChapPractice').value = ch.practice;
+      document.getElementById('editChapStatus').value = ch.status;
+      document.getElementById('editChapNotes').value = ch.notes || '';
+      document.getElementById('chapterModal').classList.add('open');
+    }
+  });
+
+  document.getElementById('addChapterBtn').addEventListener('click', () => {
+    document.getElementById('chapterModalTitle').textContent = 'Add Chapter';
+    document.getElementById('editChapId').value = '';
+    document.getElementById('editChapSec').value = activeSyllabusSec;
+    document.getElementById('editChapSubject').value = '';
+    document.getElementById('editChapTitle').value = '';
+    document.getElementById('editChapSubtopics').value = '';
+    document.getElementById('editChapDuration').value = '45m concept + 30m MCQs';
+    document.getElementById('editChapResource').value = 'YouTube / PTB PDF';
+    document.getElementById('editChapPractice').value = 'Timed drills';
+    document.getElementById('editChapStatus').value = 'Not Started';
+    document.getElementById('editChapNotes').value = '';
+    document.getElementById('chapterModal').classList.add('open');
+  });
+  document.getElementById('closeChapterModalBtn').addEventListener('click', () => document.getElementById('chapterModal').classList.remove('open'));
+  document.getElementById('cancelChapterBtn').addEventListener('click', () => document.getElementById('chapterModal').classList.remove('open'));
+  document.getElementById('saveChapterBtn').addEventListener('click', () => {
+    const id = document.getElementById('editChapId').value;
+    const obj = {
+      id: id || ('c_' + Date.now()),
+      sec: document.getElementById('editChapSec').value,
+      subject: document.getElementById('editChapSubject').value.trim() || 'General',
+      title: document.getElementById('editChapTitle').value.trim() || 'Untitled Chapter',
+      subtopics: document.getElementById('editChapSubtopics').value.trim(),
+      duration: document.getElementById('editChapDuration').value.trim(),
+      resource: document.getElementById('editChapResource').value.trim(),
+      practice: document.getElementById('editChapPractice').value.trim(),
+      status: document.getElementById('editChapStatus').value,
+      notes: document.getElementById('editChapNotes').value.trim(),
+      flippedFromWeak: false
+    };
+    if (id) {
+      const idx = state.syllabus.findIndex(c => c.id === id);
+      if (idx !== -1) {
+        obj.flippedFromWeak = state.syllabus[idx].flippedFromWeak || (state.syllabus[idx].status === 'Weak' && (obj.status === 'Strong' || obj.status === 'Done'));
+        state.syllabus[idx] = obj;
+      }
+    } else {
+      state.syllabus.push(obj);
+    }
+    saveState();
+    document.getElementById('chapterModal').classList.remove('open');
+    renderSyllabus(); renderDashboard(); checkAndRenderBadges();
+    showToast('Chapter saved!');
+  });
+
+  // Timer events
+  document.getElementById('timerPresetRow').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-focus]');
+    if (!b) return;
+    clearInterval(timerInterval); timerRunning = false;
+    timerFocusMin = Number(b.dataset.focus); timerBreakMin = Number(b.dataset.break);
+    timerPhase = 'focus'; timerRemainingSec = timerFocusMin * 60; timerElapsedFocusSec = 0;
+    document.querySelectorAll('#timerPresetRow .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    updateTimerUI();
+  });
+  document.getElementById('applyCustomFocusBtn').addEventListener('click', () => {
+    const v = Number(document.getElementById('customFocusMin').value);
+    if (!v || v < 1) return;
+    clearInterval(timerInterval); timerRunning = false;
+    timerFocusMin = v; timerPhase = 'focus'; timerRemainingSec = v * 60; timerElapsedFocusSec = 0;
+    updateTimerUI();
+  });
+  document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+    if (timerRunning) { clearInterval(timerInterval); timerRunning = false; }
+    else { timerRunning = true; timerInterval = setInterval(tickTimer, 1000); }
+    updateTimerUI();
+  });
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    clearInterval(timerInterval); timerRunning = false;
+    timerRemainingSec = (timerPhase === 'focus' ? timerFocusMin : timerBreakMin) * 60;
+    timerElapsedFocusSec = 0;
+    updateTimerUI();
+  });
+  document.getElementById('timerLogNowBtn').addEventListener('click', () => {
+    const m = Math.round(timerElapsedFocusSec / 60);
+    if (m < 1) { showToast('Run timer at least 1 min first.'); return; }
+    addStudyMinutes(m, 'Focus Timer');
+    timerElapsedFocusSec = 0;
+  });
+  document.querySelectorAll('[data-quicklog]').forEach(b => {
+    b.addEventListener('click', () => addStudyMinutes(Number(b.dataset.quicklog), 'Quick Log'));
+  });
+  document.getElementById('addCustomLogBtn').addEventListener('click', () => {
+    const v = Number(document.getElementById('customLogMin').value);
+    if (!v || v < 1) return;
+    addStudyMinutes(v, 'Manual');
+    document.getElementById('customLogMin').value = '';
+  });
+
+  // Calculators live input
+  ['fastCorrect','fastWrong','fastTotal','ibaMath','ibaEng'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateCalculators);
+  });
+  document.getElementById('saveFastMockBtn').addEventListener('click', () => {
+    const fc = Number(document.getElementById('fastCorrect').value) || 0;
+    const fw = Number(document.getElementById('fastWrong').value) || 0;
+    const ft = Math.max(1, Number(document.getElementById('fastTotal').value) || 100);
+    const pct = Math.min(100, (Math.max(0, fc - fw * 0.25) / ft) * 100);
+    state.mocks.push({
+      id: 'm_' + Date.now(), type:'FAST', date: getStudyDateKey(),
+      scoreLabel: `${pct.toFixed(1)}%`, detail: `${fc}✓ ${fw}✗ / ${ft}`, beatTarget: pct >= 78
+    });
+    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped();
+    showToast('FAST mock saved!');
+  });
+  document.getElementById('saveIbaMockBtn').addEventListener('click', () => {
+    const im = Number(document.getElementById('ibaMath').value) || 0;
+    const ie = Number(document.getElementById('ibaEng').value) || 0;
+    const tot = im + ie;
+    state.mocks.push({
+      id: 'm_' + Date.now(), type:'IBA', date: getStudyDateKey(),
+      scoreLabel: `${tot}/360`, detail: `M:${im} E:${ie}`, beatTarget: (im>=104 && ie>=104 && tot>=228)
+    });
+    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped();
+    showToast('IBA mock saved!');
+  });
+  document.getElementById('mockHistoryList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del-mock]');
+    if (!b) return;
+    state.mocks = state.mocks.filter(m => m.id !== b.dataset.delMock);
+    saveState(); renderMocks(); checkAndRenderBadges(true); renderWrapped();
+  });
+
+  // Wrapped mode
+  document.getElementById('wrappedModeTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-wmode]');
+    if (!b) return;
+    activeWrappedMode = b.dataset.wmode;
+    document.querySelectorAll('#wrappedModeTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('monthPickerRow').style.display = activeWrappedMode === 'month' ? 'block' : 'none';
+    renderWrapped();
+  });
+  document.getElementById('wrappedMonthSelect').addEventListener('change', renderWrapped);
+
+  function renderAll() {
+    applyTheme();
+    renderDashboard();
+    renderSyllabus();
+    renderLogs();
+    updateTimerUI();
+    updateCalculators();
+    renderMocks();
+    renderWrapped();
+    checkAndRenderBadges(true);
+  }
+
+  renderAll();
+  setInterval(renderDashboard, 60000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
