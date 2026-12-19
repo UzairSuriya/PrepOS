@@ -44,7 +44,6 @@
     --accent: #fb7185; --accent-soft: rgba(251, 113, 133, 0.16);
     --heat-0: #1e293b; --heat-1: #064e3b; --heat-2: #047857; --heat-3: #10b981; --heat-4: #6ee7b7;
   }
-
   [data-theme="ocean"][data-mode="light"] {
     --bg: #f0f9ff; --surface: #ffffff; --surface-2: #e0f2fe;
     --text: #0c2333; --text-muted: #4b6b80; --border: #bae6fd;
@@ -60,7 +59,6 @@
     --accent: #fb923c; --accent-soft: rgba(251, 146, 60, 0.16);
     --heat-0: #133142; --heat-1: #115e59; --heat-2: #0d9488; --heat-3: #2dd4bf; --heat-4: #99f6e4;
   }
-
   [data-theme="forest"][data-mode="light"] {
     --bg: #f2f9f5; --surface: #ffffff; --surface-2: #dcfce7;
     --text: #0d2618; --text-muted: #4a6b57; --border: #bbf7d0;
@@ -76,7 +74,6 @@
     --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, 0.16);
     --heat-0: #153124; --heat-1: #065f46; --heat-2: #059669; --heat-3: #34d399; --heat-4: #a7f3d0;
   }
-
   [data-theme="berry"][data-mode="light"] {
     --bg: #fdf2f8; --surface: #ffffff; --surface-2: #fce7f3;
     --text: #2a0e22; --text-muted: #7a4b6b; --border: #fbcfe8;
@@ -92,7 +89,6 @@
     --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.16);
     --heat-0: #33162e; --heat-1: #831843; --heat-2: #db2777; --heat-3: #f472b6; --heat-4: #fbcfe8;
   }
-
   [data-theme="citrus"][data-mode="light"] {
     --bg: #fffbeb; --surface: #ffffff; --surface-2: #fef3c7;
     --text: #1e293b; --text-muted: #64748b; --border: #fde68a;
@@ -108,7 +104,6 @@
     --accent: #a3e635; --accent-soft: rgba(163, 230, 53, 0.16);
     --heat-0: #2a271f; --heat-1: #78350f; --heat-2: #d97706; --heat-3: #fbbf24; --heat-4: #fef08a;
   }
-
   [data-theme="sakura"][data-mode="light"] {
     --bg: #fff5f5; --surface: #ffffff; --surface-2: #ffe4e6;
     --text: #2a1820; --text-muted: #785866; --border: #fecdd3;
@@ -131,17 +126,14 @@
 
   .app-header {
     position: sticky; top: 0; z-index: 40;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-badge {
     width: 34px; height: 34px; border-radius: 10px;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: #fff; font-weight: 800; font-size: 14px;
-    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center;
   }
   .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
   .brand small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 600; }
@@ -149,8 +141,7 @@
 
   .icon-btn {
     border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    width: 36px; height: 36px; border-radius: 10px;
-    display: grid; place-items: center; cursor: pointer; font-size: 16px;
+    width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; font-size: 16px;
   }
   .icon-btn:active { transform: scale(0.95); }
 
@@ -161,8 +152,7 @@
 
   .card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
-    box-shadow: var(--shadow);
+    border-radius: var(--radius); padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
   .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .card-title { margin: 0; font-size: 15px; font-weight: 800; }
@@ -170,13 +160,11 @@
 
   .phase-banner {
     background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: #fff; border: none;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    color: #fff; border: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
-  .phase-banner .muted { color: rgba(255,255,255,0.86); }
+  .phase-banner .muted { color: rgba(255,255,255,0.88); }
   .phase-pill {
-    background: rgba(255,255,255,0.22); color: #fff;
-    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.22); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
   }
 
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -187,31 +175,30 @@
   }
 
   .countdown-box {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 12px; position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
   }
   .countdown-box.is-focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
   .countdown-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-  .countdown-days { font-size: 28px; font-weight: 900; color: var(--primary); line-height: 1.1; margin: 4px 0; }
+  .countdown-days { font-size: 26px; font-weight: 900; color: var(--primary); line-height: 1.1; margin: 4px 0; }
   .countdown-sub { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
   .rings-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .ring-card { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 12px; padding: 12px; border: 1px solid var(--border); }
-  .ring-svg { width: 64px; height: 64px; flex-shrink: 0; transform: rotate(-90deg); }
+  .ring-svg { width: 62px; height: 62px; flex-shrink: 0; transform: rotate(-90deg); }
   .ring-track { fill: none; stroke: var(--border); stroke-width: 7; }
   .ring-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
 
   .btn {
-    border: none; border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    background: var(--primary); color: #fff; transition: var(--transition);
+    border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    background: var(--primary); color: #fff; transition: var(--transition); text-decoration: none;
   }
   .btn:active { transform: scale(0.96); }
   .btn-secondary { background: var(--secondary); color: #fff; }
   .btn-accent { background: var(--accent); color: #fff; }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
   .btn-ghost { background: var(--primary-soft); color: var(--primary); }
-  .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
 
   .seg-control {
     display: inline-flex; background: var(--bg); border: 1px solid var(--border);
@@ -219,50 +206,57 @@
   }
   .seg-btn {
     border: none; background: transparent; color: var(--text-muted);
-    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .seg-btn.active { background: var(--primary); color: #fff; }
 
-  .quote-card {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-    padding: 13px 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  .date-nav {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--bg); border: 1px solid var(--border); padding: 6px; border-radius: 12px; margin-bottom: 10px;
   }
-  .quote-text { font-size: 13px; font-weight: 700; margin: 0; }
-  .quote-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .date-nav input[type="date"] { padding: 5px 8px; font-size: 12px; font-weight: 700; }
 
   .plan-item {
-    border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px;
-    background: var(--bg); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 9px;
+    background: var(--bg);
   }
-  .plan-item.done { opacity: 0.6; }
-  .plan-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .plan-item.done { opacity: 0.82; background: var(--secondary-soft); border-color: transparent; }
+  .plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .plan-title { font-weight: 800; font-size: 13px; margin: 0; }
+  .plan-meta { font-size: 11px; color: var(--text-muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .plan-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .plan-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
   .chip {
     display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
     font-size: 10px; font-weight: 700; background: var(--surface); border: 1px solid var(--border);
   }
+  .chip-concept { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .chip-practice { background: var(--secondary-soft); color: var(--secondary); border-color: transparent; }
+  .chip-review { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .chip-mistake { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .chip-mock { background: #7c3aed22; color: #7c3aed; border-color: transparent; }
   .chip-weak { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
   .chip-progress { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
   .chip-strong { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
   .chip-done { background: var(--secondary-soft); color: var(--secondary); border-color: transparent; }
 
+  .alert-box {
+    background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px;
+  }
+
   .subject-block { margin-bottom: 14px; }
-  .subject-header {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  .chapter-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px;
-    background: var(--surface);
-  }
+  .subject-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chapter-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px; background: var(--surface); }
   .chapter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
   .chapter-title { font-weight: 800; font-size: 13px; margin: 0; }
   .chapter-sub { font-size: 12px; color: var(--text-muted); margin: 3px 0 6px; }
   .chapter-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 
-  select, input[type="text"], input[type="number"], input[type="date"], textarea {
+  select, input[type="text"], input[type="number"], input[type="date"], input[type="url"], textarea {
     font-family: var(--font); font-size: 13px; padding: 7px 10px;
-    border-radius: 9px; border: 1px solid var(--border);
-    background: var(--bg); color: var(--text); outline: none;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;
   }
   select:focus, input:focus, textarea:focus { border-color: var(--primary); }
   .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
@@ -277,34 +271,19 @@
   .heatmap-wrap { overflow-x: auto; padding-bottom: 6px; }
   .heatmap-grid { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 4px; width: max-content; }
   .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--heat-0); }
-  .heat-1 { background: var(--heat-1); }
-  .heat-2 { background: var(--heat-2); }
-  .heat-3 { background: var(--heat-3); }
-  .heat-4 { background: var(--heat-4); }
+  .heat-1 { background: var(--heat-1); } .heat-2 { background: var(--heat-2); } .heat-3 { background: var(--heat-3); } .heat-4 { background: var(--heat-4); }
 
   .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .badge-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;
-    background: var(--bg); opacity: 0.52;
-  }
+  .badge-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: var(--bg); opacity: 0.52; }
   .badge-card.unlocked { opacity: 1; background: var(--surface); border-color: var(--primary); box-shadow: var(--shadow); }
   .badge-tier { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
-  .tier-bronze { color: #b45309; }
-  .tier-silver { color: #64748b; }
-  .tier-gold { color: #d97706; }
-  .tier-platinum { color: var(--primary); }
+  .tier-bronze { color: #b45309; } .tier-silver { color: #64748b; } .tier-gold { color: #d97706; } .tier-platinum { color: var(--primary); }
 
-  .wrapped-card {
-    background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
-    border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-  }
+  .wrapped-card { background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft)); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
   .stat-big { font-size: 22px; font-weight: 900; color: var(--primary); }
 
   .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .theme-opt {
-    border: 2px solid var(--border); border-radius: 12px; padding: 9px; cursor: pointer;
-    display: flex; align-items: center; gap: 8px; background: var(--bg); font-weight: 700; font-size: 12px;
-  }
+  .theme-opt { border: 2px solid var(--border); border-radius: 12px; padding: 9px; cursor: pointer; display: flex; align-items: center; gap: 8px; background: var(--bg); font-weight: 700; font-size: 12px; }
   .theme-opt.active { border-color: var(--primary); background: var(--surface-2); }
   .swatch-row { display: flex; gap: 3px; }
   .swatch { width: 12px; height: 12px; border-radius: 50%; }
@@ -338,12 +317,10 @@
   .modal-backdrop.open { display: flex; }
   .modal {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px;
-    box-shadow: var(--shadow-lg);
+    width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 16px; box-shadow: var(--shadow-lg);
   }
 
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
-
   @media print {
     .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
     body { background: #fff !important; color: #000 !important; padding: 0; }
@@ -361,7 +338,7 @@
     <div class="brand-badge">27</div>
     <div>
       <h1>PrepOS 2027</h1>
-      <small id="headerSubtitle">Entry-Test &amp; BIEK CS Tracker</small>
+      <small id="headerSubtitle">Strict Day-by-Day Planner</small>
     </div>
   </div>
   <div class="header-actions">
@@ -371,66 +348,82 @@
 </header>
 
 <main class="container">
-  <!-- TAB 1: DASHBOARD -->
+  <!-- TAB 1: DASHBOARD / STRICT DAY-BY-DAY PLAN -->
   <section id="tab-home" class="tab-panel active">
     <div class="card phase-banner">
       <div>
         <div class="phase-pill" id="activePhaseBadge">ENTRY-TEST FOCUS</div>
         <h2 style="margin:6px 0 2px;font-size:18px;">Assalam-o-Alaikum, Uzair</h2>
-        <div class="muted" id="phaseHint">Targeting FAST-NUCES &amp; IBA Karachi Round 2 (Fall 2027)</div>
+        <div class="muted" id="phaseHint">Strict date-wise plan • Updates automatically at 12:00 AM</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);" id="studyModeToggle">Vacation: 4h</button>
-        <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);" id="focusOverrideBtn">Auto Phase</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);" id="studyModeToggle">Vacation: 4h</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);" id="focusOverrideBtn">Auto Phase</button>
       </div>
     </div>
 
     <div class="grid-3" style="margin-bottom:14px;" id="countdownGrid"></div>
 
-    <div class="card quote-card" style="padding:13px 15px;">
-      <div>
-        <p class="quote-text" id="dailyQuoteText"></p>
-        <div class="quote-sub" id="dailyQuoteMeta">Daily Discipline Line</div>
+    <div class="rings-row" style="margin-bottom:14px;">
+      <div class="ring-card">
+        <svg class="ring-svg" viewBox="0 0 72 72">
+          <circle class="ring-track" cx="36" cy="36" r="29"></circle>
+          <circle class="ring-fill" id="todayPlanRing" cx="36" cy="36" r="29" stroke="var(--primary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+        </svg>
+        <div>
+          <div style="font-size:19px;font-weight:900;" id="todayPlanPct">0%</div>
+          <div class="muted">Selected Day Done</div>
+          <div class="muted" id="todayPlanCountText">0 / 0 tasks</div>
+        </div>
       </div>
-      <button class="btn btn-ghost btn-sm" id="nextQuoteBtn">↻ Next</button>
+      <div class="ring-card">
+        <svg class="ring-svg" viewBox="0 0 72 72">
+          <circle class="ring-track" cx="36" cy="36" r="29"></circle>
+          <circle class="ring-fill" id="todayRing" cx="36" cy="36" r="29" stroke="var(--secondary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+        </svg>
+        <div>
+          <div style="font-size:19px;font-weight:900;" id="todayHoursVal">0m</div>
+          <div class="muted" id="todayTargetLabel">of 4h target</div>
+          <div class="muted" id="streakMini">🔥 0-day streak</div>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="rings-row">
-        <div class="ring-card">
-          <svg class="ring-svg" viewBox="0 0 72 72">
-            <circle class="ring-track" cx="36" cy="36" r="29"></circle>
-            <circle class="ring-fill" id="syllabusRing" cx="36" cy="36" r="29" stroke="var(--primary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
-          </svg>
-          <div>
-            <div style="font-size:20px;font-weight:900;" id="syllabusPct">0%</div>
-            <div class="muted">Overall Syllabus</div>
-            <div class="muted" id="syllabusCountText">0 / 0 chapters</div>
-          </div>
-        </div>
-        <div class="ring-card">
-          <svg class="ring-svg" viewBox="0 0 72 72">
-            <circle class="ring-track" cx="36" cy="36" r="29"></circle>
-            <circle class="ring-fill" id="todayRing" cx="36" cy="36" r="29" stroke="var(--secondary)" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
-          </svg>
-          <div>
-            <div style="font-size:20px;font-weight:900;" id="todayHoursVal">0m</div>
-            <div class="muted" id="todayTargetLabel">of 4h target</div>
-            <div class="muted" id="streakMini">🔥 0-day streak</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="missedAlertBox"></div>
 
     <div class="card">
       <div class="card-header">
         <div>
-          <h3 class="card-title">Today's Smart Plan</h3>
-          <div class="muted" id="todayPlanSubtitle">Auto-picked for your active exam focus</div>
+          <h3 class="card-title" id="planCardTitle">Day-by-Day Plan</h3>
+          <div class="muted" id="planDayTypeLabel">Strict schedule — marking done will NOT pull tomorrow's work</div>
         </div>
-        <button class="btn btn-secondary btn-sm" id="completeTodayRemainingBtn">✓ Complete Remaining</button>
+        <button class="btn btn-sm" id="addTaskBtn">+ Add Task</button>
       </div>
-      <div id="todayPlanList"></div>
+
+      <div class="date-nav">
+        <button class="btn btn-outline btn-sm" id="prevDayBtn">◀ Prev</button>
+        <input type="date" id="planDatePicker" />
+        <button class="btn btn-outline btn-sm" id="nextDayBtn">Next ▶</button>
+        <button class="btn btn-ghost btn-sm" id="goTodayBtn">Today</button>
+        <button class="btn btn-secondary btn-sm" id="pushRemainingBtn" title="Move unfinished tasks of this day to tomorrow">Move Left → Tmrw</button>
+      </div>
+
+      <h4 style="margin:8px 0 6px;font-size:13px;">📌 Remaining Tasks (<span id="pendingCount">0</span>)</h4>
+      <div id="todayPendingList"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+
+      <h4 style="margin:0 0 6px;font-size:13px;color:var(--secondary);">✅ Completed on <span id="completedDateLabel"></span> (<span id="completedCount">0</span>)</h4>
+      <div class="muted" style="margin-bottom:8px;">Marked something by mistake? Tap <strong>Undo / Mark Undone</strong> below to send it back to your remaining tasks.</div>
+      <div id="todayCompletedList"></div>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--surface-2);">
+      <div>
+        <div style="font-size:13px;font-weight:700;" id="dailyQuoteText"></div>
+        <div class="muted" id="dailyQuoteMeta" style="margin-top:3px;">Daily Discipline Line</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="nextQuoteBtn">↻ Next</button>
     </div>
   </section>
 
@@ -460,7 +453,7 @@
     <div id="syllabusContainer"></div>
   </section>
 
-  <!-- TAB 3: STUDY LOG & TIMER -->
+  <!-- TAB 3: FOCUS TIMER & HEATMAP -->
   <section id="tab-log" class="tab-panel">
     <div class="card">
       <div class="card-header">
@@ -500,23 +493,9 @@
           <h3 class="card-title">Consistency Heatmap</h3>
           <div class="muted" id="streakSummaryText">Min 60m keeps streak alive • 100% target = darkest shade</div>
         </div>
-        <div class="chip chip-done" id="rolloverInfoChip">Rollover: 4:00 AM</div>
+        <div class="chip chip-done" id="rolloverInfoChip">Rollover: 12:00 AM</div>
       </div>
-      <div class="heatmap-wrap">
-        <div class="heatmap-grid" id="heatmapGrid"></div>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-muted);">
-        <span>Last 12 weeks</span>
-        <div style="display:flex;align-items:center;gap:4px;">
-          <span>Less</span>
-          <span class="heat-cell"></span>
-          <span class="heat-cell heat-1"></span>
-          <span class="heat-cell heat-2"></span>
-          <span class="heat-cell heat-3"></span>
-          <span class="heat-cell heat-4"></span>
-          <span>More</span>
-        </div>
-      </div>
+      <div class="heatmap-wrap"><div class="heatmap-grid" id="heatmapGrid"></div></div>
     </div>
 
     <div class="card">
@@ -536,18 +515,9 @@
         <span class="chip chip-strong" id="fastMeritPill">Academic Merit: 33.03 / 50</span>
       </div>
       <div class="grid-3">
-        <div class="field">
-          <label>Correct MCQs</label>
-          <input type="number" id="fastCorrect" min="0" value="78" />
-        </div>
-        <div class="field">
-          <label>Wrong MCQs (-0.25)</label>
-          <input type="number" id="fastWrong" min="0" value="12" />
-        </div>
-        <div class="field">
-          <label>Total MCQs</label>
-          <input type="number" id="fastTotal" min="1" value="100" />
-        </div>
+        <div class="field"><label>Correct MCQs</label><input type="number" id="fastCorrect" min="0" value="78" /></div>
+        <div class="field"><label>Wrong MCQs (-0.25)</label><input type="number" id="fastWrong" min="0" value="12" /></div>
+        <div class="field"><label>Total MCQs</label><input type="number" id="fastTotal" min="1" value="100" /></div>
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:10px;">
         <div><span class="muted">Net Test Score</span><div style="font-size:20px;font-weight:900;" id="fastNetScore">75.00 / 100</div></div>
@@ -567,14 +537,8 @@
         <span class="chip" id="ibaStatusPill">Status</span>
       </div>
       <div class="grid-2">
-        <div class="field">
-          <label>Math Score (/180)</label>
-          <input type="number" id="ibaMath" min="0" max="180" value="104" />
-        </div>
-        <div class="field">
-          <label>English Score (/180)</label>
-          <input type="number" id="ibaEng" min="0" max="180" value="104" />
-        </div>
+        <div class="field"><label>Math Score (/180)</label><input type="number" id="ibaMath" min="0" max="180" value="104" /></div>
+        <div class="field"><label>English Score (/180)</label><input type="number" id="ibaEng" min="0" max="180" value="104" /></div>
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:10px;">
         <div><span class="muted">Total Score</span><div style="font-size:22px;font-weight:900;color:var(--primary);" id="ibaTotalScore">208 / 360</div></div>
@@ -610,7 +574,6 @@
       </div>
       <div class="wrapped-card" id="wrappedContent"></div>
     </div>
-
     <div class="card">
       <div class="card-header">
         <h3 class="card-title">Milestones &amp; Badges</h3>
@@ -622,7 +585,7 @@
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span>Home</span></button>
+  <button class="nav-btn active" data-tab="home"><span class="ico">📅</span><span>Today</span></button>
   <button class="nav-btn" data-tab="syllabus"><span class="ico">📚</span><span>Syllabus</span></button>
   <button class="nav-btn" data-tab="log"><span class="ico">⏱</span><span>Focus</span></button>
   <button class="nav-btn" data-tab="calc"><span class="ico">🧮</span><span>Calc</span></button>
@@ -634,6 +597,44 @@
   <button class="btn btn-sm btn-accent" id="toastUndoBtn" style="display:none;">Undo</button>
 </div>
 
+<!-- TASK MODAL (Add / Edit Day-by-Day Task) -->
+<div class="modal-backdrop" id="taskModal">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title" id="taskModalTitle">Add Daily Task</h3>
+      <button class="icon-btn" id="closeTaskModalBtn">✕</button>
+    </div>
+    <input type="hidden" id="editTaskOrigDate" />
+    <input type="hidden" id="editTaskId" />
+    <div class="grid-2">
+      <div class="field"><label>Date</label><input type="date" id="editTaskDate" /></div>
+      <div class="field"><label>Task Type</label>
+        <select id="editTaskType">
+          <option value="Concept">Concept</option>
+          <option value="Practice">Practice</option>
+          <option value="Review">Review</option>
+          <option value="Mistake Review">Mistake Review</option>
+          <option value="Mock Test">Mock Test</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Task Title</label><input type="text" id="editTaskTitle" placeholder="e.g., Trigonometry: Allied Angles" /></div>
+    <div class="grid-2">
+      <div class="field"><label>Subject / Exam</label><input type="text" id="editTaskSubject" placeholder="FAST • Adv Math" /></div>
+      <div class="field"><label>Duration</label><input type="text" id="editTaskDuration" placeholder="60m concept + 30m MCQs" /></div>
+    </div>
+    <div class="field"><label>Study Resource Label</label><input type="text" id="editTaskStudyLabel" placeholder="Sir Hashim Zia (YouTube)" /></div>
+    <div class="field"><label>Study Link (URL)</label><input type="url" id="editTaskStudyUrl" placeholder="https://www.youtube.com/results?search_query=..." /></div>
+    <div class="field"><label>MCQ Practice Source (Online or Book/PDF)</label><input type="text" id="editTaskPracticeLabel" placeholder="OETP / KIPS FUNG / PTB PDF" /></div>
+    <div class="field"><label>MCQ Practice Link (optional URL)</label><input type="url" id="editTaskPracticeUrl" placeholder="https://..." /></div>
+    <div class="field"><label>Notes / Instructions</label><textarea id="editTaskNotes" rows="2" placeholder="Specific pages, error log reminder..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button class="btn btn-outline" id="cancelTaskBtn">Cancel</button>
+      <button class="btn" id="saveTaskBtn">Save Task</button>
+    </div>
+  </div>
+</div>
+
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
@@ -641,10 +642,8 @@
       <h3 class="card-title">Settings &amp; Themes</h3>
       <button class="icon-btn" id="closeSettingsBtn">✕</button>
     </div>
-
     <div class="field"><label>Color Theme (6 Themes × Light &amp; Dark)</label></div>
     <div class="theme-grid" id="themePickerGrid" style="margin-bottom:12px;"></div>
-
     <h4 style="margin:10px 0 6px;">Target Exam Dates</h4>
     <div class="grid-2">
       <div class="field"><label>BIEK Prep Start</label><input type="date" id="setBiekStart" /></div>
@@ -652,7 +651,6 @@
       <div class="field"><label>FAST-NUCES Test</label><input type="date" id="setFastDate" /></div>
       <div class="field"><label>IBA Round 2 Test</label><input type="date" id="setIbaDate" /></div>
     </div>
-
     <h4 style="margin:10px 0 6px;">Academic Profile &amp; Weightages</h4>
     <div class="grid-2">
       <div class="field"><label>Matric %</label><input type="number" step="0.01" id="setMatricPct" /></div>
@@ -660,14 +658,12 @@
       <div class="field"><label>FAST Matric Weight %</label><input type="number" id="setMatricW" /></div>
       <div class="field"><label>FAST HSC-I Weight %</label><input type="number" id="setHscW" /></div>
     </div>
-
-    <h4 style="margin:10px 0 6px;">Daily Targets &amp; Late-Night Rollover</h4>
+    <h4 style="margin:10px 0 6px;">Daily Targets &amp; Day Rollover</h4>
     <div class="grid-3">
       <div class="field"><label>Vacation Target (min)</label><input type="number" id="setVacTarget" /></div>
       <div class="field"><label>College Target (min)</label><input type="number" id="setColTarget" /></div>
-      <div class="field"><label>Day Rollover Hr (0–6)</label><input type="number" min="0" max="6" id="setRollover" /></div>
+      <div class="field"><label>Rollover Hr (0 = 12 AM)</label><input type="number" min="0" max="6" id="setRollover" /></div>
     </div>
-
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
       <button class="btn" id="saveSettingsBtn">Save Settings</button>
       <button class="btn btn-outline" id="exportJsonBtn">⬇ Export JSON</button>
@@ -692,21 +688,19 @@
         <option value="biek">BIEK HSC Part-II</option>
       </select>
     </div>
-    <div class="field"><label>Subject</label><input type="text" id="editChapSubject" placeholder="e.g., Advanced Math" /></div>
-    <div class="field"><label>Chapter / Topic Title</label><input type="text" id="editChapTitle" placeholder="e.g., Trigonometry" /></div>
+    <div class="field"><label>Subject</label><input type="text" id="editChapSubject" /></div>
+    <div class="field"><label>Chapter Title</label><input type="text" id="editChapTitle" /></div>
     <div class="field"><label>Subtopics</label><textarea id="editChapSubtopics" rows="2"></textarea></div>
     <div class="grid-2">
-      <div class="field"><label>Suggested Time</label><input type="text" id="editChapDuration" placeholder="60m concept + 45m MCQs" /></div>
-      <div class="field"><label>Free Resource</label><input type="text" id="editChapResource" placeholder="Sir Hashim Zia / Mathflix" /></div>
+      <div class="field"><label>Duration</label><input type="text" id="editChapDuration" /></div>
+      <div class="field"><label>Free Resource</label><input type="text" id="editChapResource" /></div>
     </div>
-    <div class="field"><label>How to Practice</label><input type="text" id="editChapPractice" placeholder="Timed MCQ drills + error log" /></div>
+    <div class="field"><label>Practice Source</label><input type="text" id="editChapPractice" /></div>
     <div class="grid-2">
       <div class="field"><label>Status</label>
-        <select id="editChapStatus">
-          <option>Not Started</option><option>In Progress</option><option>Weak</option><option>Strong</option><option>Done</option>
-        </select>
+        <select id="editChapStatus"><option>Not Started</option><option>In Progress</option><option>Weak</option><option>Strong</option><option>Done</option></select>
       </div>
-      <div class="field"><label>Quick Notes</label><input type="text" id="editChapNotes" placeholder="Weak formula / reminder" /></div>
+      <div class="field"><label>Quick Notes</label><input type="text" id="editChapNotes" /></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
       <button class="btn btn-outline" id="cancelChapterBtn">Cancel</button>
@@ -719,7 +713,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'exampulse_2027_v1';
+  const STORAGE_KEY = 'prepos_2027_v2';
   const RING_CIRC = 182.2;
 
   const THEMES = [
@@ -737,93 +731,121 @@
     "Your future BSCS seat is built in 45-minute distraction-free blocks.",
     "Stop re-reading solved notes. Pick up the pen and solve cold.",
     "Weak topics don't vanish by hoping—they vanish by error logs.",
-    "Protect your 4-hour block like it's the actual exam.",
-    "Accuracy beats speed until accuracy becomes automatic.",
     "Negative marking punishes ego. Skip smart, score higher.",
-    "You don't need a coaching center when you have consistency and Wi-Fi.",
     "Every 15 minutes of active recall beats an hour of passive watching.",
-    "Small daily outputs compound into massive July aggregates.",
-    "Treat today's mistakes like free marks for test day.",
     "No zero days. Even 60 honest minutes keep the engine warm.",
     "Concepts first, shortcuts second, speed third.",
-    "A blank rough page and a timer tell the truth every single time.",
-    "Focus is a muscle—stop checking your phone between questions.",
-    "Finish the hard topic before checking WhatsApp.",
-    "If a formula feels fuzzy, derive it once and own it forever.",
-    "Champions log their boring Tuesdays.",
-    "Your competition is tired of practicing. That's your advantage.",
     "Mock tests are mirrors, not verdicts. Fix what they reflect.",
-    "Don't chase perfection—chase one point higher than yesterday.",
-    "Show up at the desk even if your brain says 'tomorrow'.",
-    "Tomorrow is where dreams lose momentum. Solve five MCQs now.",
-    "Self-study builds thinkers; spoon-feeding builds dependants.",
     "Master Trigonometry once and Calculus stops looking scary.",
-    "Clarity comes from doing problems, not thinking about doing them.",
     "Keep the streak alive—future Uzair will thank present Uzair.",
     "Write your error down or you'll repeat it in July.",
-    "Slow down on reading the question; speed up on the algebra.",
-    "Ten focused problems beat fifty half-asleep ones.",
-    "Your routine is your superpower.",
     "Late-night quiet hours are gold—don't trade them for scrolling.",
-    "BIEK marks matter, entry-test marks open the door. Balance both.",
-    "Stay calm, breathe, calculate, double-check signs.",
-    "Every green square on your heatmap is proof you keep promises.",
-    "You're one solid month of consistency away from a totally different score.",
-    "Confidence isn't loud—it's knowing you already practiced this type.",
-    "Cut out zero-return busywork. Test yourself.",
-    "A weak chapter today is just an unvisited strong chapter.",
-    "Build momentum first; intensity follows.",
-    "Don't wait to feel ready. Start the timer.",
-    "If you can explain it simply, you own the marks.",
-    "Hard choices now, easy choices in Fall 2027.",
-    "Respect the clock—both daily and in the exam hall.",
-    "No one else will take the FAST or IBA test for you. Train solo, win loud.",
-    "Make your rough work neat enough to catch sign errors.",
-    "One more revision round turns guesswork into instinct.",
-    "Turn anxiety into a checklist.",
-    "Do the math without the calculator until your brain trusts itself.",
-    "Read the question twice before touching the options.",
     "Consistency beats intensity nine times out of ten.",
-    "Keep your head down and let July's merit list talk.",
-    "A missed day is a hiccup; a missed week is a habit. Recover fast.",
-    "The desk doesn't care about moods—only minutes.",
-    "Every strong coder started by refusing to quit on hard problems.",
-    "Measure progress by problems solved, not tabs opened.",
-    "Take your breaks cleanly, then return like clockwork.",
-    "Trust your self-study system.",
-    "One chapter flipped from Weak to Strong is worth a gold badge.",
-    "Stay hungry, stay structured, keep executing."
+    "Respect the clock—both daily and in the exam hall."
   ];
 
   const DEFAULT_SYLLABUS = [
-    // FAST-NUCES Karachi
-    { id:'f1', sec:'fast', subject:'Advanced Math', title:'Trigonometry', subtopics:'Identities, Allied Angles, Inverse Trig, Trig Equations, Heights & Distances', duration:'60m concept + 45m MCQs', resource:'Sir Hashim Zia / Mathflix', practice:'Timed MCQ drills + formula sheet', status:'Weak', notes:'', flippedFromWeak:false },
-    { id:'f2', sec:'fast', subject:'Advanced Math', title:'Calculus', subtopics:'Limits & Continuity, Differentiation (Chain/Product/Quotient/Implicit), Applications, Integration', duration:'60m + 45m MCQs', resource:'Sir Hashim Zia / PTB Ch. 1–3', practice:'25–30 MCQs/topic with -0.25 discipline', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'f3', sec:'fast', subject:'Advanced Math', title:'Conic Sections & Analytic Geometry', subtopics:'Straight Lines, Circles, Parabola, Ellipse, Hyperbola', duration:'60m + 45m MCQs', resource:'Mathflix / PTB Ch. 4 & 6', practice:'Sketch-first shortcuts + equation matching', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'f4', sec:'fast', subject:'Advanced Math', title:'Vectors & Matrices / Determinants', subtopics:'Dot/Cross product, Projections, Matrix inverses, Cramer’s rule', duration:'45m + 30m MCQs', resource:'PTB PDF + YouTube', practice:'Shortcut elimination drills', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'f5', sec:'fast', subject:'Advanced Math', title:'Algebra, Sequences & Probability', subtopics:'Quadratics, Complex Numbers, P&C, Binomial Theorem, AP/GP/HP', duration:'45m + 45m MCQs', resource:'Sir Hashim Zia', practice:'Speed rounds (60 sec/MCQ)', status:'In Progress', notes:'', flippedFromWeak:false },
-    { id:'f6', sec:'fast', subject:'Basic Math', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Averages, Time/Speed/Distance, Work & Pipes, Profit/Loss, Age', duration:'40m + 40m MCQs', resource:'YouTube Basic Math playlists', practice:'Mental math, no calculator', status:'In Progress', notes:'', flippedFromWeak:false },
-    { id:'f7', sec:'fast', subject:'Analytical / IQ', title:'Pattern & Logic Puzzles', subtopics:'Number/Letter Series, Coding-Decoding, Blood Relations, Directions, Seating, Odd-One-Out', duration:'30m + 30m MCQs', resource:'Free IQ MCQ banks', practice:'Time-boxed pattern spotting', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'f8', sec:'fast', subject:'English', title:'Vocab, Grammar & Comprehension', subtopics:'Synonyms/Antonyms, Sentence Correction, Prepositions, Analogies, Reading', duration:'30m + 25m MCQs', resource:'Free English MCQ banks', practice:'Daily 15m vocab + 10m grammar drill', status:'Not Started', notes:'', flippedFromWeak:false },
-    // IBA Karachi Round 2
-    { id:'i1', sec:'iba', subject:'Mathematics (/180)', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Rates, Mixtures, Interest', duration:'45m + 45m timed', resource:'IBA past papers + Mathflix', practice:'No-calculator speed sets', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i2', sec:'iba', subject:'Mathematics (/180)', title:'Algebra & Functions', subtopics:'Linear/Quadratic, Inequalities, Absolute Value, Exponents, Logs, Functions', duration:'45m + 45m timed', resource:'Khan Academy / YouTube', practice:'Solve without skipping edge cases', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i3', sec:'iba', subject:'Mathematics (/180)', title:'Geometry & Coordinate Geometry', subtopics:'Triangles, Circles, Polygons, Area/Volume, Slopes, Lines', duration:'45m + 35m timed', resource:'PTB + past papers', practice:'Diagram-first estimation', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i4', sec:'iba', subject:'Mathematics (/180)', title:'Counting, Probability & Data Interpretation', subtopics:'P&C, Charts/Tables, Mean/Median', duration:'40m + 35m timed', resource:'Free MCQ banks', practice:'Timed chart-reading sets', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i5', sec:'iba', subject:'Mathematics (/180)', title:'Advanced / Pre-Calculus Basics', subtopics:'Trig basics, Sequences, Matrices, Sets', duration:'40m + 30m timed', resource:'Sir Hashim Zia', practice:'Concept + IBA-style tricky MCQs', status:'Weak', notes:'', flippedFromWeak:false },
-    { id:'i6', sec:'iba', subject:'English (/180)', title:'Reading Comprehension & Inference', subtopics:'Main idea, tone mapping, inference questions', duration:'30m daily', resource:'Editorials + IBA past papers', practice:'Main idea + tone mapping', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i7', sec:'iba', subject:'English (/180)', title:'Sentence Correction & Grammar', subtopics:'Modifiers, tenses, subject-verb agreement', duration:'25m', resource:'Free grammar drills', practice:'Error-spotting log', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i8', sec:'iba', subject:'English (/180)', title:'Vocabulary & Contextual Usage', subtopics:'Synonyms, roots, high-frequency words', duration:'20m', resource:'Daily flash/root lists', practice:'Active recall sentences', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'i9', sec:'iba', subject:'English (/180)', title:'Cloze Passages & Para-Jumbles', subtopics:'Coherence, transition clues', duration:'25m', resource:'IBA past papers', practice:'Transition-word clues', status:'Not Started', notes:'', flippedFromWeak:false },
-    // BIEK HSC Part-II
-    { id:'b1', sec:'biek', subject:'Mathematics', title:'Ch. 1–3: Functions, Limits & Straight Line', subtopics:'Functions & Limits, The Straight Line, General Equations', duration:'60m concept + 45m written', resource:'College notes + YouTube + BIEK past papers', practice:'Step-by-step full written derivations', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'b2', sec:'biek', subject:'Mathematics', title:'Ch. 4–5: Differentiability & Calculus Apps', subtopics:'Differentiability, Applications of Differential Calculus', duration:'60m concept + 45m written', resource:'College notes + YouTube', practice:'Full board-style written steps', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'b3', sec:'biek', subject:'Mathematics', title:'Ch. 6–7: Integration, Conics & Vectors', subtopics:'Antiderivatives, Circle, Parabola/Ellipse/Hyperbola, Vectors', duration:'60m concept + 45m written', resource:'College notes + BIEK past papers', practice:'Neat derivation & diagrams', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'b4', sec:'biek', subject:'Statistics', title:'Central Tendency, Dispersion & Probability', subtopics:'Mean/Median/Mode, SD/Variance, Binomial/Normal', duration:'45m + 40m numericals', resource:'College notes + YouTube', practice:'Neat formula + table presentation', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'b5', sec:'biek', subject:'Statistics', title:'Sampling, Correlation, Index & Time Series', subtopics:'Estimation, Regression, Index Numbers, Time Series', duration:'45m + 40m numericals', resource:'College notes + YouTube', practice:'Past paper numerical drills', status:'Not Started', notes:'', flippedFromWeak:false },
-    { id:'b6', sec:'biek', subject:'Computer Science', title:'C/C++ Programming & Data Structures', subtopics:'Programming Fundamentals, Arrays, Functions', duration:'45m + 30m coding/short Qs', resource:'CodeWithHarry + BIEK past papers', practice:'Dry-run code & short Qs', status:'In Progress', notes:'', flippedFromWeak:false },
-    { id:'b7', sec:'biek', subject:'Computer Science', title:'Logic Gates, Database & Networking/OS', subtopics:'Boolean Algebra, SQL Basics, Networking & OS concepts', duration:'45m + 30m short Qs', resource:'BIEK past papers + YouTube', practice:'Diagram & truth-table practice', status:'Not Started', notes:'', flippedFromWeak:false }
+    { id:'f1', sec:'fast', subject:'Advanced Math', title:'Trigonometry', subtopics:'Identities, Allied Angles, Inverse Trig, Trig Equations, Heights & Distances', duration:'60m concept + 45m MCQs', resource:'Sir Hashim Zia / Mathflix', practice:'OETP / KIPS FUNG / PTB Ch. 9–14', status:'Weak', notes:'', flippedFromWeak:false },
+    { id:'f2', sec:'fast', subject:'Advanced Math', title:'Calculus', subtopics:'Limits, Differentiation, Applications, Integration', duration:'60m + 45m MCQs', resource:'Sir Hashim Zia / PTB Ch. 1–3', practice:'KIPS FUNG + PTB PDF MCQs (-0.25 drill)', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f3', sec:'fast', subject:'Advanced Math', title:'Conic Sections & Analytic Geometry', subtopics:'Straight Lines, Circles, Parabola, Ellipse, Hyperbola', duration:'60m + 45m MCQs', resource:'Mathflix / PTB Ch. 4 & 6', practice:'Sketch-first shortcuts + OETP', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f4', sec:'fast', subject:'Advanced Math', title:'Vectors & Matrices', subtopics:'Dot/Cross product, Projections, Matrix inverses, Cramer’s rule', duration:'45m + 30m MCQs', resource:'PTB PDF + YouTube', practice:'KIPS FUNG shortcuts', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f5', sec:'fast', subject:'Advanced Math', title:'Algebra, Sequences & Probability', subtopics:'Quadratics, Complex Numbers, P&C, Binomial, AP/GP/HP', duration:'45m + 45m MCQs', resource:'Sir Hashim Zia', practice:'Speed rounds (60 sec/MCQ)', status:'In Progress', notes:'', flippedFromWeak:false },
+    { id:'f6', sec:'fast', subject:'Basic Math', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Averages, Time/Speed/Distance, Work, Profit/Loss', duration:'40m + 40m MCQs', resource:'YouTube Basic Math playlists', practice:'Mental math + Gotest/PakMCQs', status:'In Progress', notes:'', flippedFromWeak:false },
+    { id:'f7', sec:'fast', subject:'Analytical / IQ', title:'Pattern & Logic Puzzles', subtopics:'Series, Coding-Decoding, Blood Relations, Directions, Seating', duration:'30m + 30m MCQs', resource:'Free IQ MCQ banks', practice:'PakistanBix / Gotest IQ sets', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'f8', sec:'fast', subject:'English', title:'Vocab, Grammar & Comprehension', subtopics:'Synonyms/Antonyms, Sentence Correction, Prepositions, Analogies', duration:'30m + 25m MCQs', resource:'Free English MCQ banks', practice:'PakMCQs + TestPoint daily sets', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i1', sec:'iba', subject:'Mathematics (/180)', title:'Arithmetic & Word Problems', subtopics:'Percentages, Ratios, Rates, Mixtures, Interest', duration:'45m + 45m timed', resource:'IBA past papers + Mathflix', practice:'IBA Past Paper PDFs (no calculator)', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i2', sec:'iba', subject:'Mathematics (/180)', title:'Algebra & Functions', subtopics:'Linear/Quadratic, Inequalities, Absolute Value, Logs, Functions', duration:'45m + 45m timed', resource:'Khan Academy / YouTube', practice:'IBA Past Papers + Khan exercises', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'i3', sec:'iba', subject:'English (/180)', title:'Reading Comprehension & Grammar', subtopics:'Inference, Main Idea, Sentence Correction, Cloze', duration:'40m daily', resource:'Editorials + IBA past papers', practice:'IBA Past Paper English PDFs', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b1', sec:'biek', subject:'Mathematics', title:'Ch. 1–7: Calculus, Lines, Conics & Vectors', subtopics:'Written board derivations & past papers', duration:'60m concept + 45m written', resource:'College notes + YouTube', practice:'BIEK past paper written sets', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b2', sec:'biek', subject:'Statistics', title:'Dispersion, Probability, Index & Time Series', subtopics:'Tables, formulas, numericals', duration:'45m + 40m numericals', resource:'College notes + YouTube', practice:'BIEK past papers', status:'Not Started', notes:'', flippedFromWeak:false },
+    { id:'b3', sec:'biek', subject:'Computer Science', title:'C/C++, Arrays, Logic Gates, SQL & Networking', subtopics:'Dry-run code & short/long Qs', duration:'45m + 30m Qs', resource:'CodeWithHarry + BIEK notes', practice:'BIEK past papers', status:'In Progress', notes:'', flippedFromWeak:false }
   ];
+
+  // Strict Day-by-Day Pre-Built Timetable (starting Dec 19, 2026) including Review, Mistake Review, and Practice Days
+  function buildDefaultDailyPlan() {
+    const mk = (id, title, subject, type, duration, studyLabel, studyUrl, practiceLabel, practiceUrl, notes) => ({
+      id, title, subject, type, duration, studyLabel, studyUrl, practiceLabel, practiceUrl, notes, done: false
+    });
+    return {
+      '2026-12-19': [
+        mk('d19_1','Trigonometry: Ratios, Identities & Allied Angles','FAST • Adv Math','Concept','90m',
+          'Sir Hashim Zia (YouTube)','https://www.youtube.com/results?search_query=Sir+Hashim+Zia+Trigonometry+allied+angles',
+          'Book/PDF: PTB Ch. 9–10 + KIPS FUNG Ch. 1','https://pakmcqs.com/category/maths-mcqs','Write all identity formulas on one sheet.'),
+        mk('d19_2','Basic Math: Percentages & Ratios','FAST/IBA • Basic Math','Practice','60m',
+          'Mathflix Basic Math','https://www.youtube.com/results?search_query=Mathflix+basic+math+percentages+ratios',
+          'Online: PakistanBix Arithmetic MCQs','https://www.pakistanbix.com/category/quantitative-aptitude/','No calculator allowed!'),
+        mk('d19_3','Analytical / IQ: Number & Letter Series','FAST • IQ','Practice','30m',
+          'IQ Shortcuts (YouTube)','https://www.youtube.com/results?search_query=number+series+shortcuts+entry+test',
+          'Online: Gotest IQ Series Practice','https://gotest.pk/category/iq-tests/','Aim for 45–60 sec per MCQ.'),
+        mk('d19_4','IBA English: Daily Vocab + Grammar Rules','IBA • English','Concept','30m',
+          'Khan Academy Grammar','https://www.khanacademy.org/humanities/grammar',
+          'Online: PakMCQs English Synonyms','https://pakmcqs.com/category/english-mcqs','Learn 15 new words with root meanings.')
+      ],
+      '2026-12-20': [
+        mk('d20_1','Trigonometry: Double/Half Angle & Inverse Trig','FAST • Adv Math','Concept','90m',
+          'Mathflix Trig Identities','https://www.youtube.com/results?search_query=Mathflix+trigonometry+formulas+tricks',
+          'Book/PDF: PTB Ch. 10 & 13 + OETP','https://pakmcqs.com/category/maths-mcqs','Solve 25 MCQs with -0.25 discipline.'),
+        mk('d20_2','Weekly Practice Drill: Trig + Basic Math','FAST/IBA • Mixed','Practice','60m',
+          'Timed Drill (No Videos)','https://www.youtube.com/results?search_query=FAST+NUCES+entry+test+math+MCQs',
+          'Online: TestPoint Entry Test MCQs','https://testpoint.pk/','Log every wrong question in Mistake Notebook.'),
+        mk('d20_3','English: Sentence Correction & Prepositions','FAST/IBA • English','Practice','45m',
+          'Grammar Drills (YouTube)','https://www.youtube.com/results?search_query=IBA+entry+test+english+grammar+correction',
+          'Book/PDF: IBA Past Papers English','https://pakmcqs.com/category/english-mcqs','Focus on subject-verb & modifier errors.')
+      ],
+      '2026-12-21': [
+        mk('d21_1','Trigonometry Full Review & Formula Recall','FAST • Adv Math','Review','60m',
+          'Self Formula Sheet + PTB Ch. 9–14','https://www.youtube.com/results?search_query=trigonometry+one+shot+revision+ECAT+NET',
+          'Book/PDF: KIPS FUNG Trig Exercise','https://pakmcqs.com/category/maths-mcqs','Recall every formula from blank paper first.'),
+        mk('d21_2','Mistake Review Day: Trig & Arithmetic Error Log','FAST/IBA • Error Log','Mistake Review','60m',
+          'Your Mistake Notebook','https://www.youtube.com/results?search_query=how+to+make+mistake+notebook+entry+test',
+          'Re-solve all wrong MCQs from Dec 19–20','https://www.pakistanbix.com/category/quantitative-aptitude/','Do NOT peek at solutions until attempt #2.'),
+        mk('d21_3','Basic Math: Averages, Work & Time/Speed','FAST/IBA • Basic Math','Concept','60m',
+          'Sir Hashim Zia Basic Math','https://www.youtube.com/results?search_query=Sir+Hashim+Zia+basic+math+work+time+distance',
+          'Online: PakistanBix Time & Work','https://www.pakistanbix.com/category/quantitative-aptitude/time-and-work/','Solve 20 mental-math problems.')
+      ],
+      '2026-12-22': [
+        mk('d22_1','Calculus: Limits & Continuity Basics','FAST • Adv Math','Concept','90m',
+          'Sir Hashim Zia Limits','https://www.youtube.com/results?search_query=Sir+Hashim+Zia+limits+and+continuity',
+          'Book/PDF: PTB 2nd Year Ch. 1','https://pakmcqs.com/category/maths-mcqs','Master L’Hospital & standard trig limits.'),
+        mk('d22_2','Analytical / IQ: Coding-Decoding & Blood Relations','FAST • IQ','Practice','45m',
+          'IQ Logic Tricks','https://www.youtube.com/results?search_query=coding+decoding+blood+relations+tricks',
+          'Online: PakistanBix Logical Reasoning','https://www.pakistanbix.com/category/logical-reasoning/','Draw quick family trees/diagrams.'),
+        mk('d22_3','IBA English: Reading Comprehension Passage #1–2','IBA • English','Practice','45m',
+          'Active Reading Guide','https://www.youtube.com/results?search_query=IBA+reading+comprehension+tips',
+          'Book/PDF: IBA Past Paper RC PDF','https://www.khanacademy.org/test-prep/sat','Map main idea + author tone in 1 line.')
+      ],
+      '2026-12-23': [
+        mk('d23_1','Calculus: Differentiation Rules (Chain/Product/Implicit)','FAST • Adv Math','Concept','90m',
+          'Mathflix Differentiation','https://www.youtube.com/results?search_query=Mathflix+differentiation+shortcuts',
+          'Book/PDF: PTB Ch. 2 + KIPS FUNG','https://pakmcqs.com/category/maths-mcqs','Memorize trig & inverse trig derivatives.'),
+        mk('d23_2','Basic Math: Profit/Loss & Age Problems','FAST/IBA • Basic Math','Practice','45m',
+          'YouTube Word Problems','https://www.youtube.com/results?search_query=profit+loss+age+problems+shortcuts',
+          'Online: Gotest Quantitative MCQs','https://gotest.pk/category/quantitative-tests/','Check units & percentage base carefully.'),
+        mk('d23_3','BIEK CS Touch-Up: C++ Arrays & Functions','BIEK • CS','Review','45m',
+          'CodeWithHarry C++','https://www.youtube.com/results?search_query=CodeWithHarry+C%2B%2B+arrays+functions',
+          'Book/PDF: BIEK Past Paper Short Qs','https://www.programiz.com/cpp-programming/online-compiler/','Dry-run 2 loop/array programs on paper.')
+      ],
+      '2026-12-24': [
+        mk('d24_1','Practice Day: Full Timed Math & IQ Mini-Mock (50 MCQs)','FAST • Practice','Mock Test','75m',
+          'Exam Hall Simulation (Timer Tab)','https://www.youtube.com/results?search_query=FAST+NUCES+past+papers+math',
+          'Book/PDF: OETP / KIPS Mixed Test + Calc Tab','https://testpoint.pk/','Use Calc tab to compute -0.25 net score!'),
+        mk('d24_2','Mistake Review Day: Analyze Mini-Mock Errors','FAST/IBA • Error Log','Mistake Review','60m',
+          'Error Log Session','https://www.youtube.com/results?search_query=how+to+analyze+mock+test+mistakes',
+          'Re-attempt every skipped & wrong MCQ','https://pakmcqs.com/category/maths-mcqs','Tag each error: Concept / Silly / Time.'),
+        mk('d24_3','English: Vocab Recap + Cloze Passages','IBA • English','Review','45m',
+          'Root Words Recap','https://www.youtube.com/results?search_query=vocabulary+root+words+entry+test',
+          'Book/PDF: IBA Past Paper Cloze','https://pakmcqs.com/category/english-mcqs','Review all 45+ words from this week.')
+      ],
+      '2026-12-25': [
+        mk('d25_1','Full Week Review Day: Trig + Limits + Derivatives','FAST • Adv Math','Review','90m',
+          'One-Shot Revision Notes','https://www.youtube.com/results?search_query=calculus+derivatives+limits+revision+entry+test',
+          'Book/PDF: PTB Ch. 1–2 + Formula Sheet','https://pakmcqs.com/category/maths-mcqs','Zero new topics today—solidify everything.'),
+        mk('d25_2','Mistake Review: Re-solve Top 20 Hardest MCQs','FAST/IBA • Error Log','Mistake Review','60m',
+          'Your Mistake Notebook','https://www.youtube.com/results?search_query=entry+test+math+shortcuts+tricks',
+          'Online: Mixed Practice Quiz','https://www.pakistanbix.com/category/quantitative-aptitude/','Target 90%+ accuracy on repeat problems.')
+      ]
+    };
+  }
 
   function defaultState() {
     return {
@@ -840,39 +862,40 @@
         hscW: 40,
         vacTarget: 240,
         colTarget: 150,
-        rolloverHour: 4
+        rolloverHour: 0 // 12:00 AM default as requested
       },
-      studyMode: 'vacation', // 'vacation' | 'college'
-      phaseOverride: 'auto', // 'auto' | 'entry' | 'biek'
+      studyMode: 'vacation',
+      phaseOverride: 'auto',
       quoteOffset: 0,
       syllabus: JSON.parse(JSON.stringify(DEFAULT_SYLLABUS)),
-      logs: {}, // { 'YYYY-MM-DD': minutes }
-      mocks: [], // { id, type:'FAST'|'IBA', date, scoreLabel, pctOrTotal, detail, beatTarget }
+      dailyPlan: buildDefaultDailyPlan(),
+      logs: {},
+      mocks: [],
       unlockedBadges: []
     };
   }
 
   let state = loadState();
+  let lastKnownTodayKey = getStudyDateKey();
+  let selectedDateKey = lastKnownTodayKey;
   let activeSyllabusSec = 'fast';
   let activeWrappedMode = 'month';
   let undoCallback = null;
   let toastTimer = null;
 
   // Timer state
-  let timerFocusMin = 25, timerBreakMin = 5;
-  let timerPhase = 'focus'; // 'focus' | 'break'
-  let timerRemainingSec = 25 * 60;
-  let timerRunning = false;
-  let timerInterval = null;
-  let timerElapsedFocusSec = 0;
+  let timerFocusMin = 25, timerBreakMin = 5, timerPhase = 'focus', timerRemainingSec = 25 * 60;
+  let timerRunning = false, timerInterval = null, timerElapsedFocusSec = 0;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed, {
-        settings: Object.assign(defaultState().settings, parsed.settings || {})
+      const base = defaultState();
+      return Object.assign(base, parsed, {
+        settings: Object.assign(base.settings, parsed.settings || {}),
+        dailyPlan: parsed.dailyPlan && Object.keys(parsed.dailyPlan).length ? parsed.dailyPlan : base.dailyPlan
       });
     } catch { return defaultState(); }
   }
@@ -880,14 +903,10 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
-  // Date helper honoring rollover hour
   function getStudyDateKey(date = new Date()) {
     const d = new Date(date.getTime());
     d.setHours(d.getHours() - (Number(state.settings.rolloverHour) || 0));
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
   function addDaysKey(key, delta) {
     const [y, m, d] = key.split('-').map(Number);
@@ -925,50 +944,88 @@
     document.getElementById('toast').classList.remove('show');
   });
 
-  // Confetti (lightweight canvas)
   function fireConfetti() {
     const c = document.getElementById('confettiCanvas');
     const ctx = c.getContext('2d');
     c.width = window.innerWidth; c.height = window.innerHeight;
     const colors = ['#4f46e5','#10b981','#f43f5e','#f59e0b','#0ea5e9','#a855f7'];
-    const parts = Array.from({ length: 70 }, () => ({
+    const parts = Array.from({ length: 65 }, () => ({
       x: c.width / 2, y: c.height * 0.35,
       vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 1) * 10,
-      size: 4 + Math.random() * 5, color: colors[Math.floor(Math.random()*colors.length)], life: 65
+      size: 4 + Math.random() * 5, color: colors[Math.floor(Math.random()*colors.length)], life: 60
     }));
     function tick() {
       ctx.clearRect(0, 0, c.width, c.height);
       let alive = false;
-      parts.forEach(p => {
-        if (p.life <= 0) return;
-        alive = true;
-        p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      });
-      if (alive) requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(p => { if (p.life <= 0) return; alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); });
+      if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
     }
     tick();
   }
 
-  // Theme application
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.settings.theme);
     document.documentElement.setAttribute('data-mode', state.settings.mode);
     document.getElementById('modeToggleBtn').textContent = state.settings.mode === 'light' ? '🌙' : '☀️';
   }
 
-  // Streaks & stats
+  // Find missed incomplete tasks strictly before today
+  function getMissedPastTasks() {
+    const today = getStudyDateKey();
+    const missed = [];
+    Object.keys(state.dailyPlan).sort().forEach(dateKey => {
+      if (dateKey < today) {
+        (state.dailyPlan[dateKey] || []).forEach(t => {
+          if (!t.done) missed.push({ fromDate: dateKey, task: t });
+        });
+      }
+    });
+    return missed;
+  }
+
+  function moveAllMissedToToday() {
+    const today = getStudyDateKey();
+    const missed = getMissedPastTasks();
+    if (!missed.length) return;
+    if (!state.dailyPlan[today]) state.dailyPlan[today] = [];
+    missed.forEach(({ fromDate, task }) => {
+      state.dailyPlan[fromDate] = state.dailyPlan[fromDate].filter(x => x.id !== task.id);
+      const copy = Object.assign({}, task, {
+        notes: (task.notes ? task.notes + ' • ' : '') + `Rescheduled from ${fromDate}`
+      });
+      state.dailyPlan[today].unshift(copy);
+    });
+    saveState();
+    selectedDateKey = today;
+    renderDashboard();
+    showToast(`Moved ${missed.length} missed task(s) into today (${today})!`);
+  }
+
+  // Midnight rollover check
+  function checkDateRollover() {
+    const nowKey = getStudyDateKey();
+    if (nowKey !== lastKnownTodayKey) {
+      lastKnownTodayKey = nowKey;
+      selectedDateKey = nowKey;
+      renderDashboard();
+      renderLogs();
+      showToast(`🕛 New day (${nowKey})! Showing today's timetable.`);
+    }
+  }
+
+  function typeChipClass(type) {
+    if (type === 'Practice') return 'chip-practice';
+    if (type === 'Review') return 'chip-review';
+    if (type === 'Mistake Review') return 'chip-mistake';
+    if (type === 'Mock Test') return 'chip-mock';
+    return 'chip-concept';
+  }
+
   function calcStreaks() {
     const today = getStudyDateKey();
-    let current = 0;
-    let cursor = today;
+    let current = 0, cursor = today;
     if ((state.logs[cursor] || 0) < 60) cursor = addDaysKey(cursor, -1);
-    while ((state.logs[cursor] || 0) >= 60) {
-      current++;
-      cursor = addDaysKey(cursor, -1);
-    }
+    while ((state.logs[cursor] || 0) >= 60) { current++; cursor = addDaysKey(cursor, -1); }
     const keys = Object.keys(state.logs).sort();
     let best = 0, run = 0, prev = null;
     keys.forEach(k => {
@@ -980,9 +1037,7 @@
     });
     return { current, best };
   }
-  function getTotalMinutes() {
-    return Object.values(state.logs).reduce((a, b) => a + (Number(b) || 0), 0);
-  }
+  function getTotalMinutes() { return Object.values(state.logs).reduce((a, b) => a + (Number(b) || 0), 0); }
   function getSyllabusStats() {
     const total = state.syllabus.length;
     const done = state.syllabus.filter(c => c.status === 'Done').length;
@@ -990,47 +1045,28 @@
     return { total, done, pct: total ? Math.round((done / total) * 100) : 0, flipped };
   }
 
-  // Badges
   const BADGES = [
-    { id:'s3',  tier:'Bronze',   name:'3-Day Spark',        desc:'3-day streak (60m+)', check: (ctx) => ctx.bestStreak >= 3 },
-    { id:'s7',  tier:'Silver',   name:'Weekly Warrior',     desc:'7-day streak',        check: (ctx) => ctx.bestStreak >= 7 },
-    { id:'s21', tier:'Gold',     name:'Habit Forged',       desc:'21-day streak',       check: (ctx) => ctx.bestStreak >= 21 },
-    { id:'s50', tier:'Platinum', name:'Unstoppable',        desc:'50-day streak',       check: (ctx) => ctx.bestStreak >= 50 },
-    { id:'h10', tier:'Bronze',   name:'10 Hours In',        desc:'Log 10 study hours',  check: (ctx) => ctx.totalHrs >= 10 },
-    { id:'h50', tier:'Silver',   name:'50-Hour Club',       desc:'Log 50 study hours',  check: (ctx) => ctx.totalHrs >= 50 },
-    { id:'h120',tier:'Gold',     name:'Century Grinder',    desc:'Log 120 study hours', check: (ctx) => ctx.totalHrs >= 120 },
-    { id:'w1',  tier:'Bronze',   name:'Gap Closer',         desc:'1 Weak → Strong',     check: (ctx) => ctx.flipped >= 1 },
-    { id:'w3',  tier:'Gold',     name:'Weakness Slayer',    desc:'3 Weak → Strong',     check: (ctx) => ctx.flipped >= 3 },
-    { id:'m1',  tier:'Bronze',   name:'First Mock Logged',  desc:'Log 1 mock test',     check: (ctx) => ctx.mocks >= 1 },
-    { id:'mt',  tier:'Platinum', name:'Target Beaten',      desc:'Beat a safe target',  check: (ctx) => ctx.beatTarget },
-    { id:'sy50',tier:'Silver',   name:'Halfway Syllabus',   desc:'50% syllabus Done',   check: (ctx) => ctx.sylPct >= 50 }
+    { id:'s3',  tier:'Bronze',   name:'3-Day Spark',        desc:'3-day streak (60m+)', check: (c) => c.bestStreak >= 3 },
+    { id:'s7',  tier:'Silver',   name:'Weekly Warrior',     desc:'7-day streak',        check: (c) => c.bestStreak >= 7 },
+    { id:'s21', tier:'Gold',     name:'Habit Forged',       desc:'21-day streak',       check: (c) => c.bestStreak >= 21 },
+    { id:'s50', tier:'Platinum', name:'Unstoppable',        desc:'50-day streak',       check: (c) => c.bestStreak >= 50 },
+    { id:'h10', tier:'Bronze',   name:'10 Hours In',        desc:'Log 10 study hours',  check: (c) => c.totalHrs >= 10 },
+    { id:'h50', tier:'Silver',   name:'50-Hour Club',       desc:'Log 50 study hours',  check: (c) => c.totalHrs >= 50 },
+    { id:'h120',tier:'Gold',     name:'Century Grinder',    desc:'Log 120 study hours', check: (c) => c.totalHrs >= 120 },
+    { id:'w1',  tier:'Bronze',   name:'Gap Closer',         desc:'1 Weak → Strong',     check: (c) => c.flipped >= 1 },
+    { id:'w3',  tier:'Gold',     name:'Weakness Slayer',    desc:'3 Weak → Strong',     check: (c) => c.flipped >= 3 },
+    { id:'m1',  tier:'Bronze',   name:'First Mock Logged',  desc:'Log 1 mock test',     check: (c) => c.mocks >= 1 },
+    { id:'mt',  tier:'Platinum', name:'Target Beaten',      desc:'Beat a safe target',  check: (c) => c.beatTarget },
+    { id:'sy50',tier:'Silver',   name:'Halfway Syllabus',   desc:'50% syllabus Done',   check: (c) => c.sylPct >= 50 }
   ];
 
   function checkAndRenderBadges(silent = false) {
-    const st = calcStreaks();
-    const sy = getSyllabusStats();
-    const ctx = {
-      bestStreak: st.best,
-      totalHrs: getTotalMinutes() / 60,
-      flipped: sy.flipped,
-      mocks: state.mocks.length,
-      beatTarget: state.mocks.some(m => m.beatTarget),
-      sylPct: sy.pct
-    };
-    let newlyUnlocked = [];
-    BADGES.forEach(b => {
-      if (b.check(ctx) && !state.unlockedBadges.includes(b.id)) {
-        state.unlockedBadges.push(b.id);
-        newlyUnlocked.push(b.name);
-      }
-    });
-    if (newlyUnlocked.length && !silent) {
-      saveState();
-      fireConfetti();
-      showToast(`🏆 Unlocked: ${newlyUnlocked[0]}!`);
-    }
-    const grid = document.getElementById('badgeGrid');
-    grid.innerHTML = BADGES.map(b => {
+    const st = calcStreaks(), sy = getSyllabusStats();
+    const ctx = { bestStreak: st.best, totalHrs: getTotalMinutes() / 60, flipped: sy.flipped, mocks: state.mocks.length, beatTarget: state.mocks.some(m => m.beatTarget), sylPct: sy.pct };
+    let newly = [];
+    BADGES.forEach(b => { if (b.check(ctx) && !state.unlockedBadges.includes(b.id)) { state.unlockedBadges.push(b.id); newly.push(b.name); } });
+    if (newly.length && !silent) { saveState(); fireConfetti(); showToast(`🏆 Unlocked: ${newly[0]}!`); }
+    document.getElementById('badgeGrid').innerHTML = BADGES.map(b => {
       const ok = state.unlockedBadges.includes(b.id);
       return `<div class="badge-card ${ok ? 'unlocked' : ''}">
         <div class="badge-tier tier-${b.tier.toLowerCase()}">${b.tier}</div>
@@ -1041,18 +1077,51 @@
     document.getElementById('badgeCountPill').textContent = `${state.unlockedBadges.length} / ${BADGES.length} Unlocked`;
   }
 
-  // Render Dashboard
-  function renderDashboard() {
-    const phase = getEffectivePhase();
-    const badge = document.getElementById('activePhaseBadge');
-    const hint = document.getElementById('phaseHint');
-    if (phase === 'biek') {
-      badge.textContent = 'BIEK BOARD FOCUS';
-      hint.textContent = `Board window: ${state.settings.biekStart} → ${state.settings.biekDate}`;
-    } else {
-      badge.textContent = 'ENTRY-TEST FOCUS';
-      hint.textContent = 'Targeting FAST-NUCES & IBA Karachi Round 2 (Fall 2027)';
+  function renderTaskCard(t, isDoneView) {
+    const linksHtml = [];
+    if (t.studyUrl) {
+      linksHtml.push(`<a class="btn btn-ghost btn-sm" href="${t.studyUrl}" target="_blank" rel="noopener">🎥 Study: ${t.studyLabel || 'Open'}</a>`);
+    } else if (t.studyLabel) {
+      linksHtml.push(`<span class="chip">🎥 ${t.studyLabel}</span>`);
     }
+    if (t.practiceUrl) {
+      linksHtml.push(`<a class="btn btn-outline btn-sm" href="${t.practiceUrl}" target="_blank" rel="noopener">📝 Practice: ${t.practiceLabel || 'MCQs'}</a>`);
+    } else if (t.practiceLabel) {
+      linksHtml.push(`<span class="chip">📝 ${t.practiceLabel}</span>`);
+    }
+
+    return `<div class="plan-item ${isDoneView ? 'done' : ''}">
+      <div class="plan-top">
+        <div>
+          <p class="plan-title">${isDoneView ? '✅ ' : ''}${t.title}</p>
+          <div class="plan-meta">
+            <span class="chip ${typeChipClass(t.type)}">${t.type || 'Concept'}</span>
+            <span class="chip">${t.subject || 'General'}</span>
+            <span class="chip">⏱ ${t.duration || '45m'}</span>
+          </div>
+          ${t.notes ? `<div class="muted" style="margin-top:4px;">📝 ${t.notes}</div>` : ''}
+        </div>
+      </div>
+      <div class="plan-links">${linksHtml.join('')}</div>
+      <div class="plan-actions">
+        ${isDoneView
+          ? `<button class="btn btn-outline btn-sm" data-undo-task="${t.id}">↩ Undo / Mark Undone</button>`
+          : `<button class="btn btn-secondary btn-sm" data-done-task="${t.id}">✓ Mark Done</button>
+             <button class="btn btn-outline btn-sm" data-move-tmrw="${t.id}">→ Move to Tmrw</button>`
+        }
+        <button class="btn btn-outline btn-sm" data-edit-task="${t.id}">Edit</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--accent);" data-del-task="${t.id}">Delete</button>
+      </div>
+    </div>`;
+  }
+
+  function renderDashboard() {
+    const todayKey = getStudyDateKey();
+    const phase = getEffectivePhase();
+    document.getElementById('activePhaseBadge').textContent = phase === 'biek' ? 'BIEK BOARD FOCUS' : 'ENTRY-TEST FOCUS';
+    document.getElementById('phaseHint').textContent = phase === 'biek'
+      ? `Board window: ${state.settings.biekStart} → ${state.settings.biekDate}`
+      : `Strict date-wise plan • Rollover: ${Number(state.settings.rolloverHour) === 0 ? '12:00 AM' : state.settings.rolloverHour + ':00 AM'}`;
     document.getElementById('studyModeToggle').textContent =
       state.studyMode === 'vacation' ? `Vacation: ${fmtMin(state.settings.vacTarget)}` : `College: ${fmtMin(state.settings.colTarget)}`;
     document.getElementById('focusOverrideBtn').textContent =
@@ -1060,36 +1129,48 @@
 
     // Countdowns
     const exams = [
-      { id:'biek', label:'BIEK HSC-II Boards', date: state.settings.biekDate, focus: phase === 'biek' },
-      { id:'fast', label:'FAST-NUCES Karachi', date: state.settings.fastDate, focus: phase === 'entry' },
-      { id:'iba',  label:'IBA Round 2 Test',   date: state.settings.ibaDate,  focus: phase === 'entry' }
+      { label:'BIEK HSC-II Boards', date: state.settings.biekDate, focus: phase === 'biek' },
+      { label:'FAST-NUCES Karachi', date: state.settings.fastDate, focus: phase === 'entry' },
+      { label:'IBA Round 2 Test',   date: state.settings.ibaDate,  focus: phase === 'entry' }
     ];
     const now = Date.now();
     document.getElementById('countdownGrid').innerHTML = exams.map(ex => {
-      const target = new Date(ex.date + 'T09:00:00').getTime();
-      const diff = Math.max(0, target - now);
-      const days = Math.floor(diff / 86400000);
-      const hrs = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
+      const diff = Math.max(0, new Date(ex.date + 'T09:00:00').getTime() - now);
+      const days = Math.floor(diff / 86400000), hrs = Math.floor((diff % 86400000) / 3600000);
       return `<div class="countdown-box ${ex.focus ? 'is-focus' : ''}">
         <div class="countdown-label">${ex.label}</div>
         <div class="countdown-days">${days}d</div>
-        <div class="countdown-sub">${hrs}h ${mins}m left • ${ex.date}</div>
+        <div class="countdown-sub">${hrs}h left • ${ex.date}</div>
       </div>`;
     }).join('');
 
-    // Quote
-    const todayKey = getStudyDateKey();
-    const seed = todayKey.split('-').reduce((acc, n) => acc * 31 + Number(n), 7);
-    const qIdx = (seed + state.quoteOffset) % QUOTES.length;
-    document.getElementById('dailyQuoteText').textContent = `“${QUOTES[qIdx]}”`;
-    document.getElementById('dailyQuoteMeta').textContent = `Daily Quote #${qIdx + 1} of ${QUOTES.length}`;
+    // Missed past tasks alert
+    const missed = getMissedPastTasks();
+    document.getElementById('missedAlertBox').innerHTML = missed.length ? `
+      <div class="alert-box">
+        <div>⚠️ <strong>${missed.length} unfinished task(s)</strong> left from previous day(s).</div>
+        <button class="btn btn-sm btn-accent" id="moveMissedBtn">Adjust &amp; Move to Today</button>
+      </div>` : '';
+    const moveMissedBtn = document.getElementById('moveMissedBtn');
+    if (moveMissedBtn) moveMissedBtn.addEventListener('click', moveAllMissedToToday);
 
-    // Rings
-    const sy = getSyllabusStats();
-    document.getElementById('syllabusPct').textContent = `${sy.pct}%`;
-    document.getElementById('syllabusCountText').textContent = `${sy.done} / ${sy.total} chapters`;
-    document.getElementById('syllabusRing').style.strokeDashoffset = RING_CIRC * (1 - sy.pct / 100);
+    // Date picker & plan list
+    document.getElementById('planDatePicker').value = selectedDateKey;
+    const isToday = selectedDateKey === todayKey;
+    document.getElementById('planCardTitle').textContent = isToday ? `Today's Plan (${selectedDateKey})` : `Plan for ${selectedDateKey}`;
+    document.getElementById('completedDateLabel').textContent = isToday ? 'Today' : selectedDateKey;
+
+    const tasks = state.dailyPlan[selectedDateKey] || [];
+    const pending = tasks.filter(t => !t.done);
+    const done = tasks.filter(t => t.done);
+
+    document.getElementById('pendingCount').textContent = pending.length;
+    document.getElementById('completedCount').textContent = done.length;
+
+    const pct = tasks.length ? Math.round((done.length / tasks.length) * 100) : 0;
+    document.getElementById('todayPlanPct').textContent = `${pct}%`;
+    document.getElementById('todayPlanCountText').textContent = `${done.length} / ${tasks.length} tasks`;
+    document.getElementById('todayPlanRing').style.strokeDashoffset = RING_CIRC * (1 - pct / 100);
 
     const todayMin = state.logs[todayKey] || 0;
     const targetMin = getActiveTargetMin();
@@ -1097,33 +1178,25 @@
     document.getElementById('todayHoursVal').textContent = fmtMin(todayMin);
     document.getElementById('todayTargetLabel').textContent = `of ${fmtMin(targetMin)} target`;
     document.getElementById('todayRing').style.strokeDashoffset = RING_CIRC * (1 - tPct / 100);
-    const st = calcStreaks();
-    document.getElementById('streakMini').textContent = `🔥 ${st.current}-day streak`;
+    document.getElementById('streakMini').textContent = `🔥 ${calcStreaks().current}-day streak`;
 
-    // Today's Smart Plan
-    const pool = state.syllabus.filter(c => phase === 'biek' ? c.sec === 'biek' : (c.sec === 'fast' || c.sec === 'iba'));
-    const prio = { 'Weak': 0, 'In Progress': 1, 'Not Started': 2, 'Strong': 3, 'Done': 4 };
-    const picked = [...pool].sort((a, b) => prio[a.status] - prio[b.status]).slice(0, 4);
-    document.getElementById('todayPlanSubtitle').textContent =
-      `${phase === 'biek' ? 'BIEK written priority' : 'Entry-test MCQ priority'} • Target: ${fmtMin(targetMin)}`;
-    document.getElementById('todayPlanList').innerHTML = picked.map(c => `
-      <div class="plan-item ${c.status === 'Done' ? 'done' : ''}">
-        <div>
-          <div style="font-weight:800;font-size:13px;">${c.title} <span class="muted">(${c.sec.toUpperCase()} • ${c.subject})</span></div>
-          <div class="plan-meta">
-            <span class="chip">${c.duration}</span>
-            <span class="chip">${c.resource}</span>
-            <span class="chip">${c.practice}</span>
-          </div>
-        </div>
-        <button class="btn btn-sm ${c.status === 'Done' ? 'btn-outline' : 'btn-secondary'}" data-toggle-done="${c.id}">
-          ${c.status === 'Done' ? 'Done ✓' : 'Mark Done'}
-        </button>
-      </div>
-    `).join('') || '<div class="muted">No chapters in this section yet.</div>';
+    document.getElementById('todayPendingList').innerHTML = pending.length
+      ? pending.map(t => renderTaskCard(t, false)).join('')
+      : (tasks.length
+          ? `<div class="muted" style="padding:8px 0;">🎉 All tasks for <strong>${selectedDateKey}</strong> are done! Tomorrow's tasks stay locked to tomorrow.</div>`
+          : `<div class="muted" style="padding:8px 0;">No tasks scheduled for <strong>${selectedDateKey}</strong> yet. Tap <strong>+ Add Task</strong> to build this day's plan.</div>`);
+
+    document.getElementById('todayCompletedList').innerHTML = done.length
+      ? done.map(t => renderTaskCard(t, true)).join('')
+      : `<div class="muted">Nothing completed on this date yet.</div>`;
+
+    // Quote
+    const seed = todayKey.split('-').reduce((acc, n) => acc * 31 + Number(n), 7);
+    const qIdx = (seed + state.quoteOffset) % QUOTES.length;
+    document.getElementById('dailyQuoteText').textContent = `“${QUOTES[qIdx]}”`;
+    document.getElementById('dailyQuoteMeta').textContent = `Daily Quote #${qIdx + 1} of ${QUOTES.length}`;
   }
 
-  // Render Syllabus
   function renderSyllabus() {
     const q = document.getElementById('syllabusSearch').value.trim().toLowerCase();
     const sf = document.getElementById('syllabusStatusFilter').value;
@@ -1137,20 +1210,14 @@
     list.forEach(c => { (groups[c.subject] = groups[c.subject] || []).push(c); });
     const container = document.getElementById('syllabusContainer');
     const subjects = Object.keys(groups);
-    if (!subjects.length) {
-      container.innerHTML = `<div class="card muted">No matching chapters found.</div>`;
-      return;
-    }
+    if (!subjects.length) { container.innerHTML = `<div class="card muted">No matching chapters found.</div>`; return; }
     container.innerHTML = subjects.map(sub => {
       const items = groups[sub];
       const done = items.filter(i => i.status === 'Done').length;
       const pct = Math.round((done / items.length) * 100);
       return `<div class="card subject-block">
         <div class="subject-header">
-          <div>
-            <h3 class="card-title">${sub}</h3>
-            <div class="muted">${done}/${items.length} done (${pct}%)</div>
-          </div>
+          <div><h3 class="card-title">${sub}</h3><div class="muted">${done}/${items.length} done (${pct}%)</div></div>
           <button class="btn btn-secondary btn-sm" data-complete-sub="${encodeURIComponent(sub)}">✓ Complete Remaining</button>
         </div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:var(--secondary);"></div></div>
@@ -1158,18 +1225,14 @@
           const stClass = c.status === 'Weak' ? 'chip-weak' : c.status === 'In Progress' ? 'chip-progress' : c.status === 'Strong' ? 'chip-strong' : c.status === 'Done' ? 'chip-done' : '';
           return `<div class="chapter-card">
             <div class="chapter-top">
-              <div>
-                <p class="chapter-title">${c.title}</p>
-                <div class="chapter-sub">${c.subtopics}</div>
-              </div>
+              <div><p class="chapter-title">${c.title}</p><div class="chapter-sub">${c.subtopics}</div></div>
               <span class="chip ${stClass}">${c.status}</span>
             </div>
             <div class="plan-meta">
               <span class="chip">⏱ ${c.duration}</span>
               <span class="chip">🎥 ${c.resource}</span>
-              <span class="chip">🎯 ${c.practice}</span>
+              <span class="chip">📝 ${c.practice}</span>
             </div>
-            ${c.notes ? `<div class="muted" style="margin-top:6px;">📝 ${c.notes}</div>` : ''}
             <div class="chapter-controls">
               <select data-status-id="${c.id}">
                 ${['Not Started','In Progress','Weak','Strong','Done'].map(s => `<option ${c.status===s?'selected':''}>${s}</option>`).join('')}
@@ -1183,15 +1246,11 @@
     }).join('');
   }
 
-  // Render Heatmap & Logs
   function renderLogs() {
-    const today = getStudyDateKey();
-    const target = getActiveTargetMin();
-    const grid = document.getElementById('heatmapGrid');
+    const today = getStudyDateKey(), target = getActiveTargetMin();
     const cells = [];
     for (let i = 83; i >= 0; i--) {
-      const k = addDaysKey(today, -i);
-      const mins = state.logs[k] || 0;
+      const k = addDaysKey(today, -i), mins = state.logs[k] || 0;
       let lvl = '';
       if (mins >= target && target > 0) lvl = 'heat-4';
       else if (mins >= target * 0.75) lvl = 'heat-3';
@@ -1199,106 +1258,66 @@
       else if (mins > 0) lvl = 'heat-1';
       cells.push(`<div class="heat-cell ${lvl}" title="${k}: ${fmtMin(mins)}"></div>`);
     }
-    grid.innerHTML = cells.join('');
+    document.getElementById('heatmapGrid').innerHTML = cells.join('');
     const st = calcStreaks();
     document.getElementById('streakSummaryText').textContent = `Current: ${st.current}d • Best: ${st.best}d • Min 60m keeps streak alive`;
-    document.getElementById('rolloverInfoChip').textContent = `Rollover: ${state.settings.rolloverHour}:00 AM`;
-
+    document.getElementById('rolloverInfoChip').textContent =
+      `Rollover: ${Number(state.settings.rolloverHour) === 0 ? '12:00 AM' : state.settings.rolloverHour + ':00 AM'}`;
     const recentKeys = Object.keys(state.logs).sort().reverse().slice(0, 10);
     document.getElementById('recentLogsList').innerHTML = recentKeys.length
-      ? recentKeys.map(k => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;">
-          <span>${k}</span><strong>${fmtMin(state.logs[k])}</strong>
-        </div>`).join('')
+      ? recentKeys.map(k => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;"><span>${k}</span><strong>${fmtMin(state.logs[k])}</strong></div>`).join('')
       : '<div class="muted">No study sessions logged yet. Start the timer or tap +15m!</div>';
   }
 
   function addStudyMinutes(mins, label) {
     mins = Math.round(Number(mins) || 0);
     if (mins <= 0) return;
-    const key = getStudyDateKey();
-    const prev = state.logs[key] || 0;
+    const key = getStudyDateKey(), prev = state.logs[key] || 0;
     state.logs[key] = prev + mins;
-    saveState();
-    renderDashboard();
-    renderLogs();
-    renderWrapped();
-    checkAndRenderBadges();
+    saveState(); renderDashboard(); renderLogs(); renderWrapped(); checkAndRenderBadges();
     showToast(`Logged ${fmtMin(mins)}${label ? ' (' + label + ')' : ''} for ${key}`, () => {
-      state.logs[key] = prev;
-      saveState();
-      renderDashboard(); renderLogs(); renderWrapped(); checkAndRenderBadges(true);
+      state.logs[key] = prev; saveState(); renderDashboard(); renderLogs(); renderWrapped(); checkAndRenderBadges(true);
     });
   }
 
-  // Timer
   function updateTimerUI() {
-    const m = Math.floor(timerRemainingSec / 60);
-    const s = timerRemainingSec % 60;
+    const m = Math.floor(timerRemainingSec / 60), s = timerRemainingSec % 60;
     document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     document.getElementById('timerPhaseLabel').textContent = timerPhase === 'focus' ? 'Focus Session' : 'Break Time';
     document.getElementById('timerStartPauseBtn').textContent = timerRunning ? '⏸ Pause' : '▶ Start';
   }
   function tickTimer() {
-    if (timerRemainingSec > 0) {
-      timerRemainingSec--;
-      if (timerPhase === 'focus') timerElapsedFocusSec++;
-      updateTimerUI();
-    } else {
+    if (timerRemainingSec > 0) { timerRemainingSec--; if (timerPhase === 'focus') timerElapsedFocusSec++; updateTimerUI(); }
+    else {
       clearInterval(timerInterval); timerRunning = false;
       if (timerPhase === 'focus') {
         const loggedMin = Math.max(1, Math.round(timerElapsedFocusSec / 60) || timerFocusMin);
-        timerElapsedFocusSec = 0;
-        addStudyMinutes(loggedMin, 'Focus Timer');
-        timerPhase = 'break';
-        timerRemainingSec = timerBreakMin * 60;
-      } else {
-        timerPhase = 'focus';
-        timerRemainingSec = timerFocusMin * 60;
-        showToast('Break complete! Ready for the next focus block.');
-      }
+        timerElapsedFocusSec = 0; addStudyMinutes(loggedMin, 'Focus Timer');
+        timerPhase = 'break'; timerRemainingSec = timerBreakMin * 60;
+      } else { timerPhase = 'focus'; timerRemainingSec = timerFocusMin * 60; showToast('Break complete!'); }
       updateTimerUI();
     }
   }
 
-  // Calculators (Instant auto-update)
   function updateCalculators() {
-    const mPct = Number(state.settings.matricPct) || 0;
-    const hPct = Number(state.settings.hscPct) || 0;
-    const mW = Number(state.settings.matricW) || 10;
-    const hW = Number(state.settings.hscW) || 40;
+    const mPct = Number(state.settings.matricPct) || 0, hPct = Number(state.settings.hscPct) || 0;
+    const mW = Number(state.settings.matricW) || 10, hW = Number(state.settings.hscW) || 40;
     const tW = Math.max(0, 100 - mW - hW);
     const acadMerit = (mPct * (mW / 100)) + (hPct * (hW / 100));
     document.getElementById('fastMeritPill').textContent = `Academic Merit: ${acadMerit.toFixed(2)} / ${mW + hW}`;
-
     const fc = Number(document.getElementById('fastCorrect').value) || 0;
     const fw = Number(document.getElementById('fastWrong').value) || 0;
     const ft = Math.max(1, Number(document.getElementById('fastTotal').value) || 100);
-    const net = Math.max(0, fc - fw * 0.25);
-    const testPct = Math.min(100, (net / ft) * 100);
+    const net = Math.max(0, fc - fw * 0.25), testPct = Math.min(100, (net / ft) * 100);
     const agg = acadMerit + testPct * (tW / 100);
-
     document.getElementById('fastNetScore').textContent = `${net.toFixed(2)} / ${ft}`;
     document.getElementById('fastTestPct').textContent = `${testPct.toFixed(2)}%`;
     document.getElementById('fastAggregate').textContent = `${agg.toFixed(2)}%`;
-
-    const fastTargets = [
-      { name:'BSCS (Safe ~78%)', req:78, color:'var(--primary)' },
-      { name:'BSAI (Safe ~73%)', req:73, color:'var(--secondary)' },
-      { name:'BSDS (Safe ~72%)', req:72, color:'var(--accent)' }
-    ];
+    const fastTargets = [{ name:'BSCS (Safe ~78%)', req:78, color:'var(--primary)' },{ name:'BSAI (Safe ~73%)', req:73, color:'var(--secondary)' },{ name:'BSDS (Safe ~72%)', req:72, color:'var(--accent)' }];
     document.getElementById('fastTargetsBox').innerHTML = fastTargets.map(t => {
-      const gap = (testPct - t.req).toFixed(1);
-      const pct = Math.min(100, Math.max(0, (testPct / t.req) * 100));
-      return `<div style="margin-bottom:6px;">
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
-          <span>${t.name}</span>
-          <span>${gap >= 0 ? '✅ +' + gap + '% above' : gap + '% to target'}</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${t.color};"></div></div>
-      </div>`;
+      const gap = (testPct - t.req).toFixed(1), pct = Math.min(100, Math.max(0, (testPct / t.req) * 100));
+      return `<div style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>${t.name}</span><span>${gap >= 0 ? '✅ +' + gap + '% above' : gap + '% to target'}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${t.color};"></div></div></div>`;
     }).join('');
-
-    // IBA
     const im = Math.max(0, Math.min(180, Number(document.getElementById('ibaMath').value) || 0));
     const ie = Math.max(0, Math.min(180, Number(document.getElementById('ibaEng').value) || 0));
     const tot = im + ie;
@@ -1309,100 +1328,44 @@
     if (im >= 104 && ie >= 104 && tot >= 228) { pill.textContent = 'Safe BSCS Zone'; pill.className = 'chip chip-done'; }
     else if (im >= 88 && ie >= 88 && tot >= 204) { pill.textContent = 'Direct Cut-off Met'; pill.className = 'chip chip-progress'; }
     else { pill.textContent = 'Below Cut-off'; pill.className = 'chip chip-weak'; }
-
     document.getElementById('ibaTargetsBox').innerHTML = `
-      <div style="margin-bottom:6px;">
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
-          <span>Direct Minimum (204/360)</span><span>${tot >= 204 ? '✅ Cleared' : (tot - 204) + ' pts'}</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/204)*100)}%;background:var(--warn);"></div></div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
-          <span>Safe BSCS Target (232/360)</span><span>${tot >= 232 ? '✅ Safe!' : (tot - 232) + ' pts'}</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/232)*100)}%;background:var(--secondary);"></div></div>
-      </div>`;
+      <div style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>Direct Minimum (204/360)</span><span>${tot >= 204 ? '✅ Cleared' : (tot - 204) + ' pts'}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/204)*100)}%;background:var(--warn);"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;"><span>Safe BSCS Target (232/360)</span><span>${tot >= 232 ? '✅ Safe!' : (tot - 232) + ' pts'}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(tot/232)*100)}%;background:var(--secondary);"></div></div></div>`;
   }
 
   function renderMocks() {
     const el = document.getElementById('mockHistoryList');
-    if (!state.mocks.length) { el.innerHTML = '<div class="muted">No mocks saved yet. Use the calculators above to save one.</div>'; return; }
+    if (!state.mocks.length) { el.innerHTML = '<div class="muted">No mocks saved yet.</div>'; return; }
     el.innerHTML = state.mocks.slice().reverse().map(m => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;">
         <div><strong>${m.type}</strong> • ${m.date} <span class="muted">(${m.detail})</span></div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="chip ${m.beatTarget?'chip-done':''}">${m.scoreLabel}</span>
-          <button class="btn btn-outline btn-sm" data-del-mock="${m.id}">✕</button>
-        </div>
+        <div style="display:flex;align-items:center;gap:6px;"><span class="chip ${m.beatTarget?'chip-done':''}">${m.scoreLabel}</span><button class="btn btn-outline btn-sm" data-del-mock="${m.id}">✕</button></div>
       </div>`).join('');
   }
 
-  // Wrapped
   function populateWrappedMonths() {
     const sel = document.getElementById('wrappedMonthSelect');
     const months = new Set([getStudyDateKey().slice(0, 7), '2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07']);
     Object.keys(state.logs).forEach(k => months.add(k.slice(0, 7)));
-    const sorted = Array.from(months).sort();
-    const cur = sel.value || getStudyDateKey().slice(0, 7);
+    const sorted = Array.from(months).sort(), cur = sel.value || getStudyDateKey().slice(0, 7);
     sel.innerHTML = sorted.map(m => `<option value="${m}" ${m===cur?'selected':''}>${m}</option>`).join('');
   }
   function renderWrapped() {
     populateWrappedMonths();
-    const sy = getSyllabusStats();
-    const st = calcStreaks();
-    const box = document.getElementById('wrappedContent');
+    const sy = getSyllabusStats(), st = calcStreaks(), box = document.getElementById('wrappedContent');
     if (activeWrappedMode === 'month') {
       const m = document.getElementById('wrappedMonthSelect').value;
       const mMins = Object.entries(state.logs).filter(([k]) => k.startsWith(m)).reduce((a, [,v]) => a + v, 0);
       const activeDays = Object.entries(state.logs).filter(([k,v]) => k.startsWith(m) && v >= 60).length;
       const mMocks = state.mocks.filter(x => x.date.startsWith(m)).length;
-      box.innerHTML = `
-        <div class="phase-pill" style="background:var(--primary);margin-bottom:8px;display:inline-block;">MONTH-WISE WRAPPED • ${m}</div>
+      box.innerHTML = `<div class="phase-pill" style="background:var(--primary);margin-bottom:8px;display:inline-block;">MONTH-WISE WRAPPED • ${m}</div>
         <h3 style="margin:0 0 12px;">Muhammad Uzair — Monthly Study Report</h3>
-        <div class="grid-3">
-          <div><div class="stat-big">${fmtMin(mMins)}</div><div class="muted">Hours Logged</div></div>
-          <div><div class="stat-big">${activeDays}d</div><div class="muted">Active 60m+ Days</div></div>
-          <div><div class="stat-big">${mMocks}</div><div class="muted">Mock Tests</div></div>
-        </div>
-        <div style="margin-top:12px;font-size:12px;">
-          <strong>Overall Syllabus:</strong> ${sy.pct}% (${sy.done}/${sy.total}) • <strong>Weak→Strong Flipped:</strong> ${sy.flipped} • <strong>Best Streak:</strong> ${st.best}d
-        </div>`;
+        <div class="grid-3"><div><div class="stat-big">${fmtMin(mMins)}</div><div class="muted">Hours Logged</div></div><div><div class="stat-big">${activeDays}d</div><div class="muted">Active 60m+ Days</div></div><div><div class="stat-big">${mMocks}</div><div class="muted">Mock Tests</div></div></div>`;
     } else {
-      const totalMins = getTotalMinutes();
-      box.innerHTML = `
-        <div class="phase-pill" style="background:var(--secondary);margin-bottom:8px;display:inline-block;">FINAL FULL-PREP WRAPPED • 2027</div>
+      box.innerHTML = `<div class="phase-pill" style="background:var(--secondary);margin-bottom:8px;display:inline-block;">FINAL FULL-PREP WRAPPED • 2027</div>
         <h3 style="margin:0 0 12px;">Day 1 to Exam Day — Complete Journey</h3>
-        <div class="grid-3">
-          <div><div class="stat-big">${fmtMin(totalMins)}</div><div class="muted">Total Study Time</div></div>
-          <div><div class="stat-big">${sy.pct}%</div><div class="muted">Syllabus Completed</div></div>
-          <div><div class="stat-big">${st.best}d</div><div class="muted">Best Streak</div></div>
-        </div>
-        <div style="margin-top:12px;font-size:12px;">
-          <strong>Mock Tests Logged:</strong> ${state.mocks.length} • <strong>Badges Unlocked:</strong> ${state.unlockedBadges.length}/${BADGES.length} • <strong>Weak→Strong:</strong> ${sy.flipped}
-        </div>`;
+        <div class="grid-3"><div><div class="stat-big">${fmtMin(getTotalMinutes())}</div><div class="muted">Total Study Time</div></div><div><div class="stat-big">${sy.pct}%</div><div class="muted">Syllabus Completed</div></div><div><div class="stat-big">${st.best}d</div><div class="muted">Best Streak</div></div></div>`;
     }
-  }
-
-  // Settings Modal
-  function openSettings() {
-    document.getElementById('themePickerGrid').innerHTML = THEMES.map(t => `
-      <div class="theme-opt ${state.settings.theme===t.id?'active':''}" data-pick-theme="${t.id}">
-        <div class="swatch-row">${t.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>
-        <span>${t.name}</span>
-      </div>`).join('');
-    document.getElementById('setBiekStart').value = state.settings.biekStart;
-    document.getElementById('setBiekDate').value = state.settings.biekDate;
-    document.getElementById('setFastDate').value = state.settings.fastDate;
-    document.getElementById('setIbaDate').value = state.settings.ibaDate;
-    document.getElementById('setMatricPct').value = state.settings.matricPct;
-    document.getElementById('setHscPct').value = state.settings.hscPct;
-    document.getElementById('setMatricW').value = state.settings.matricW;
-    document.getElementById('setHscW').value = state.settings.hscW;
-    document.getElementById('setVacTarget').value = state.settings.vacTarget;
-    document.getElementById('setColTarget').value = state.settings.colTarget;
-    document.getElementById('setRollover').value = state.settings.rolloverHour;
-    document.getElementById('settingsModal').classList.add('open');
   }
 
   // Event Wiring
@@ -1415,17 +1378,150 @@
     });
   });
 
-  document.getElementById('modeToggleBtn').addEventListener('click', () => {
-    state.settings.mode = state.settings.mode === 'light' ? 'dark' : 'light';
-    saveState(); applyTheme();
+  document.getElementById('modeToggleBtn').addEventListener('click', () => { state.settings.mode = state.settings.mode === 'light' ? 'dark' : 'light'; saveState(); applyTheme(); });
+  document.getElementById('prevDayBtn').addEventListener('click', () => { selectedDateKey = addDaysKey(selectedDateKey, -1); renderDashboard(); });
+  document.getElementById('nextDayBtn').addEventListener('click', () => { selectedDateKey = addDaysKey(selectedDateKey, 1); renderDashboard(); });
+  document.getElementById('goTodayBtn').addEventListener('click', () => { selectedDateKey = getStudyDateKey(); renderDashboard(); });
+  document.getElementById('planDatePicker').addEventListener('change', (e) => { if (e.target.value) { selectedDateKey = e.target.value; renderDashboard(); } });
+
+  document.getElementById('pushRemainingBtn').addEventListener('click', () => {
+    const tasks = state.dailyPlan[selectedDateKey] || [];
+    const pending = tasks.filter(t => !t.done);
+    if (!pending.length) { showToast('No remaining tasks to move.'); return; }
+    const nextDay = addDaysKey(selectedDateKey, 1);
+    if (!state.dailyPlan[nextDay]) state.dailyPlan[nextDay] = [];
+    state.dailyPlan[selectedDateKey] = tasks.filter(t => t.done);
+    pending.forEach(t => state.dailyPlan[nextDay].push(t));
+    saveState(); renderDashboard();
+    showToast(`Moved ${pending.length} task(s) to ${nextDay}!`);
   });
-  document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+
+  // Handle Done / Undo / Move / Edit / Delete on Today & Completed Lists
+  document.getElementById('tab-home').addEventListener('click', (e) => {
+    const doneBtn = e.target.closest('[data-done-task]');
+    const undoBtn = e.target.closest('[data-undo-task]');
+    const moveBtn = e.target.closest('[data-move-tmrw]');
+    const editBtn = e.target.closest('[data-edit-task]');
+    const delBtn  = e.target.closest('[data-del-task]');
+    const tasks = state.dailyPlan[selectedDateKey] || [];
+
+    if (doneBtn) {
+      const t = tasks.find(x => x.id === doneBtn.dataset.doneTask);
+      if (t) { t.done = true; saveState(); renderDashboard(); showToast(`Completed: ${t.title}`, () => { t.done = false; saveState(); renderDashboard(); }); }
+    } else if (undoBtn) {
+      const t = tasks.find(x => x.id === undoBtn.dataset.undoTask);
+      if (t) { t.done = false; saveState(); renderDashboard(); showToast(`Marked undone: ${t.title}`); }
+    } else if (moveBtn) {
+      const idx = tasks.findIndex(x => x.id === moveBtn.dataset.moveTmrw);
+      if (idx !== -1) {
+        const [t] = tasks.splice(idx, 1);
+        const nextDay = addDaysKey(selectedDateKey, 1);
+        if (!state.dailyPlan[nextDay]) state.dailyPlan[nextDay] = [];
+        state.dailyPlan[nextDay].push(t);
+        saveState(); renderDashboard(); showToast(`Moved "${t.title}" to ${nextDay}`);
+      }
+    } else if (editBtn) {
+      const t = tasks.find(x => x.id === editBtn.dataset.editTask);
+      if (!t) return;
+      document.getElementById('taskModalTitle').textContent = 'Edit Daily Task';
+      document.getElementById('editTaskOrigDate').value = selectedDateKey;
+      document.getElementById('editTaskId').value = t.id;
+      document.getElementById('editTaskDate').value = selectedDateKey;
+      document.getElementById('editTaskType').value = t.type || 'Concept';
+      document.getElementById('editTaskTitle').value = t.title || '';
+      document.getElementById('editTaskSubject').value = t.subject || '';
+      document.getElementById('editTaskDuration').value = t.duration || '';
+      document.getElementById('editTaskStudyLabel').value = t.studyLabel || '';
+      document.getElementById('editTaskStudyUrl').value = t.studyUrl || '';
+      document.getElementById('editTaskPracticeLabel').value = t.practiceLabel || '';
+      document.getElementById('editTaskPracticeUrl').value = t.practiceUrl || '';
+      document.getElementById('editTaskNotes').value = t.notes || '';
+      document.getElementById('taskModal').classList.add('open');
+    } else if (delBtn) {
+      const idx = tasks.findIndex(x => x.id === delBtn.dataset.delTask);
+      if (idx !== -1) {
+        const [removed] = tasks.splice(idx, 1);
+        saveState(); renderDashboard();
+        showToast(`Deleted "${removed.title}"`, () => { tasks.splice(idx, 0, removed); saveState(); renderDashboard(); });
+      }
+    }
+  });
+
+  // Task Modal
+  document.getElementById('addTaskBtn').addEventListener('click', () => {
+    document.getElementById('taskModalTitle').textContent = 'Add Daily Task';
+    document.getElementById('editTaskOrigDate').value = '';
+    document.getElementById('editTaskId').value = '';
+    document.getElementById('editTaskDate').value = selectedDateKey;
+    document.getElementById('editTaskType').value = 'Concept';
+    document.getElementById('editTaskTitle').value = '';
+    document.getElementById('editTaskSubject').value = 'FAST • Adv Math';
+    document.getElementById('editTaskDuration').value = '45m concept + 30m MCQs';
+    document.getElementById('editTaskStudyLabel').value = '';
+    document.getElementById('editTaskStudyUrl').value = '';
+    document.getElementById('editTaskPracticeLabel').value = '';
+    document.getElementById('editTaskPracticeUrl').value = '';
+    document.getElementById('editTaskNotes').value = '';
+    document.getElementById('taskModal').classList.add('open');
+  });
+  document.getElementById('closeTaskModalBtn').addEventListener('click', () => document.getElementById('taskModal').classList.remove('open'));
+  document.getElementById('cancelTaskBtn').addEventListener('click', () => document.getElementById('taskModal').classList.remove('open'));
+  document.getElementById('saveTaskBtn').addEventListener('click', () => {
+    const id = document.getElementById('editTaskId').value;
+    const origDate = document.getElementById('editTaskOrigDate').value;
+    const newDate = document.getElementById('editTaskDate').value || selectedDateKey;
+    const obj = {
+      id: id || ('t_' + Date.now()),
+      title: document.getElementById('editTaskTitle').value.trim() || 'Untitled Task',
+      subject: document.getElementById('editTaskSubject').value.trim() || 'General',
+      type: document.getElementById('editTaskType').value,
+      duration: document.getElementById('editTaskDuration').value.trim() || '45m',
+      studyLabel: document.getElementById('editTaskStudyLabel').value.trim(),
+      studyUrl: document.getElementById('editTaskStudyUrl').value.trim(),
+      practiceLabel: document.getElementById('editTaskPracticeLabel').value.trim(),
+      practiceUrl: document.getElementById('editTaskPracticeUrl').value.trim(),
+      notes: document.getElementById('editTaskNotes').value.trim(),
+      done: false
+    };
+    if (!state.dailyPlan[newDate]) state.dailyPlan[newDate] = [];
+    if (id && origDate) {
+      const origArr = state.dailyPlan[origDate] || [];
+      const idx = origArr.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        obj.done = origArr[idx].done;
+        if (origDate === newDate) origArr[idx] = obj;
+        else { origArr.splice(idx, 1); state.dailyPlan[newDate].push(obj); }
+      }
+    } else {
+      state.dailyPlan[newDate].push(obj);
+    }
+    selectedDateKey = newDate;
+    saveState();
+    document.getElementById('taskModal').classList.remove('open');
+    renderDashboard();
+    showToast(`Saved task to ${newDate}!`);
+  });
+
+  // Settings
+  document.getElementById('openSettingsBtn').addEventListener('click', () => {
+    document.getElementById('themePickerGrid').innerHTML = THEMES.map(t => `<div class="theme-opt ${state.settings.theme===t.id?'active':''}" data-pick-theme="${t.id}"><div class="swatch-row">${t.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div><span>${t.name}</span></div>`).join('');
+    document.getElementById('setBiekStart').value = state.settings.biekStart;
+    document.getElementById('setBiekDate').value = state.settings.biekDate;
+    document.getElementById('setFastDate').value = state.settings.fastDate;
+    document.getElementById('setIbaDate').value = state.settings.ibaDate;
+    document.getElementById('setMatricPct').value = state.settings.matricPct;
+    document.getElementById('setHscPct').value = state.settings.hscPct;
+    document.getElementById('setMatricW').value = state.settings.matricW;
+    document.getElementById('setHscW').value = state.settings.hscW;
+    document.getElementById('setVacTarget').value = state.settings.vacTarget;
+    document.getElementById('setColTarget').value = state.settings.colTarget;
+    document.getElementById('setRollover').value = state.settings.rolloverHour;
+    document.getElementById('settingsModal').classList.add('open');
+  });
   document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
   document.getElementById('themePickerGrid').addEventListener('click', (e) => {
-    const opt = e.target.closest('[data-pick-theme]');
-    if (!opt) return;
-    state.settings.theme = opt.dataset.pickTheme;
-    saveState(); applyTheme();
+    const opt = e.target.closest('[data-pick-theme]'); if (!opt) return;
+    state.settings.theme = opt.dataset.pickTheme; saveState(); applyTheme();
     document.querySelectorAll('.theme-opt').forEach(o => o.classList.toggle('active', o.dataset.pickTheme === state.settings.theme));
   });
   document.getElementById('saveSettingsBtn').addEventListener('click', () => {
@@ -1440,140 +1536,57 @@
     state.settings.vacTarget = Number(document.getElementById('setVacTarget').value) || 240;
     state.settings.colTarget = Number(document.getElementById('setColTarget').value) || 150;
     state.settings.rolloverHour = Math.max(0, Math.min(6, Number(document.getElementById('setRollover').value) || 0));
-    saveState();
-    document.getElementById('settingsModal').classList.remove('open');
-    renderDashboard(); renderLogs(); updateCalculators(); renderWrapped();
-    showToast('Settings saved!');
+    saveState(); document.getElementById('settingsModal').classList.remove('open');
+    renderDashboard(); renderLogs(); updateCalculators(); renderWrapped(); showToast('Settings saved!');
   });
-
   document.getElementById('exportJsonBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `prepos-backup-${getStudyDateKey()}.json`;
-    a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `prepos-backup-${getStudyDateKey()}.json`; a.click();
     showToast('JSON Backup exported!');
   });
   document.getElementById('importJsonInput').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        state = Object.assign(defaultState(), parsed);
-        saveState(); applyTheme();
-        renderAll();
-        showToast('Backup restored successfully!');
-      } catch { showToast('Invalid JSON backup file.'); }
-    };
+    reader.onload = () => { try { state = Object.assign(defaultState(), JSON.parse(reader.result)); saveState(); applyTheme(); renderAll(); showToast('Backup restored!'); } catch { showToast('Invalid JSON file.'); } };
     reader.readAsText(file);
   });
   document.getElementById('resetDataBtn').addEventListener('click', () => {
     if (!confirm('Reset all PrepOS data to defaults?')) return;
-    state = defaultState();
-    saveState(); applyTheme(); renderAll();
-    document.getElementById('settingsModal').classList.remove('open');
-    showToast('Data reset.');
+    state = defaultState(); selectedDateKey = getStudyDateKey(); saveState(); applyTheme(); renderAll();
+    document.getElementById('settingsModal').classList.remove('open'); showToast('Data reset.');
   });
 
-  document.getElementById('studyModeToggle').addEventListener('click', () => {
-    state.studyMode = state.studyMode === 'vacation' ? 'college' : 'vacation';
-    saveState(); renderDashboard(); renderLogs();
-  });
-  document.getElementById('focusOverrideBtn').addEventListener('click', () => {
-    const order = ['auto', 'entry', 'biek'];
-    state.phaseOverride = order[(order.indexOf(state.phaseOverride) + 1) % order.length];
-    saveState(); renderDashboard();
-  });
-  document.getElementById('nextQuoteBtn').addEventListener('click', () => {
-    state.quoteOffset++;
-    saveState(); renderDashboard();
-  });
-
-  document.getElementById('completeTodayRemainingBtn').addEventListener('click', () => {
-    const phase = getEffectivePhase();
-    const pool = state.syllabus.filter(c => phase === 'biek' ? c.sec === 'biek' : (c.sec === 'fast' || c.sec === 'iba'));
-    const prio = { 'Weak': 0, 'In Progress': 1, 'Not Started': 2, 'Strong': 3, 'Done': 4 };
-    const picked = [...pool].sort((a, b) => prio[a.status] - prio[b.status]).slice(0, 4);
-    const snapshot = picked.map(c => ({ id: c.id, status: c.status, flipped: c.flippedFromWeak }));
-    picked.forEach(c => {
-      if (c.status === 'Weak') c.flippedFromWeak = true;
-      c.status = 'Done';
-    });
-    saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(); renderWrapped();
-    showToast("Today's remaining items marked Done!", () => {
-      snapshot.forEach(s => {
-        const ch = state.syllabus.find(x => x.id === s.id);
-        if (ch) { ch.status = s.status; ch.flippedFromWeak = s.flipped; }
-      });
-      saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(true); renderWrapped();
-    });
-  });
-
-  document.getElementById('todayPlanList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-toggle-done]');
-    if (!btn) return;
-    const ch = state.syllabus.find(c => c.id === btn.dataset.toggleDone);
-    if (!ch) return;
-    const prev = ch.status;
-    if (ch.status !== 'Done' && ch.status === 'Weak') ch.flippedFromWeak = true;
-    ch.status = ch.status === 'Done' ? 'In Progress' : 'Done';
-    saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(); renderWrapped();
-    showToast(`${ch.title} → ${ch.status}`, () => {
-      ch.status = prev; saveState(); renderDashboard(); renderSyllabus(); checkAndRenderBadges(true); renderWrapped();
-    });
-  });
+  document.getElementById('studyModeToggle').addEventListener('click', () => { state.studyMode = state.studyMode === 'vacation' ? 'college' : 'vacation'; saveState(); renderDashboard(); renderLogs(); });
+  document.getElementById('focusOverrideBtn').addEventListener('click', () => { const order = ['auto','entry','biek']; state.phaseOverride = order[(order.indexOf(state.phaseOverride)+1)%3]; saveState(); renderDashboard(); });
+  document.getElementById('nextQuoteBtn').addEventListener('click', () => { state.quoteOffset++; saveState(); renderDashboard(); });
 
   // Syllabus events
   document.getElementById('syllabusSectionTabs').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-sec]');
-    if (!b) return;
-    activeSyllabusSec = b.dataset.sec;
-    document.querySelectorAll('#syllabusSectionTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
-    renderSyllabus();
+    const b = e.target.closest('[data-sec]'); if (!b) return;
+    activeSyllabusSec = b.dataset.sec; document.querySelectorAll('#syllabusSectionTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b)); renderSyllabus();
   });
   document.getElementById('syllabusSearch').addEventListener('input', renderSyllabus);
   document.getElementById('syllabusStatusFilter').addEventListener('change', renderSyllabus);
-
   document.getElementById('syllabusContainer').addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-status-id]');
-    if (!sel) return;
-    const ch = state.syllabus.find(c => c.id === sel.dataset.statusId);
-    if (!ch) return;
+    const sel = e.target.closest('[data-status-id]'); if (!sel) return;
+    const ch = state.syllabus.find(c => c.id === sel.dataset.statusId); if (!ch) return;
     if (ch.status === 'Weak' && (sel.value === 'Strong' || sel.value === 'Done')) ch.flippedFromWeak = true;
-    ch.status = sel.value;
-    saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(); renderWrapped();
+    ch.status = sel.value; saveState(); renderSyllabus(); checkAndRenderBadges(); renderWrapped();
   });
   document.getElementById('syllabusContainer').addEventListener('click', (e) => {
     const compBtn = e.target.closest('[data-complete-sub]');
     if (compBtn) {
       const sub = decodeURIComponent(compBtn.dataset.completeSub);
       const targets = state.syllabus.filter(c => c.sec === activeSyllabusSec && c.subject === sub && c.status !== 'Done');
-      const snap = targets.map(c => ({ id: c.id, status: c.status, flipped: c.flippedFromWeak }));
       targets.forEach(c => { if (c.status === 'Weak') c.flippedFromWeak = true; c.status = 'Done'; });
-      saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(); renderWrapped();
-      showToast(`Completed ${sub}!`, () => {
-        snap.forEach(s => { const c = state.syllabus.find(x => x.id === s.id); if (c) { c.status = s.status; c.flippedFromWeak = s.flipped; } });
-        saveState(); renderSyllabus(); renderDashboard(); checkAndRenderBadges(true); renderWrapped();
-      });
+      saveState(); renderSyllabus(); checkAndRenderBadges(); renderWrapped(); showToast(`Completed ${sub}!`);
       return;
     }
     const delBtn = e.target.closest('[data-del-id]');
-    if (delBtn) {
-      const idx = state.syllabus.findIndex(c => c.id === delBtn.dataset.delId);
-      if (idx === -1) return;
-      const [removed] = state.syllabus.splice(idx, 1);
-      saveState(); renderSyllabus(); renderDashboard();
-      showToast(`Deleted "${removed.title}"`, () => {
-        state.syllabus.splice(idx, 0, removed); saveState(); renderSyllabus(); renderDashboard();
-      });
-      return;
-    }
+    if (delBtn) { state.syllabus = state.syllabus.filter(c => c.id !== delBtn.dataset.delId); saveState(); renderSyllabus(); return; }
     const editBtn = e.target.closest('[data-edit-id]');
     if (editBtn) {
-      const ch = state.syllabus.find(c => c.id === editBtn.dataset.editId);
-      if (!ch) return;
+      const ch = state.syllabus.find(c => c.id === editBtn.dataset.editId); if (!ch) return;
       document.getElementById('chapterModalTitle').textContent = 'Edit Chapter';
       document.getElementById('editChapId').value = ch.id;
       document.getElementById('editChapSec').value = ch.sec;
@@ -1588,7 +1601,6 @@
       document.getElementById('chapterModal').classList.add('open');
     }
   });
-
   document.getElementById('addChapterBtn').addEventListener('click', () => {
     document.getElementById('chapterModalTitle').textContent = 'Add Chapter';
     document.getElementById('editChapId').value = '';
@@ -1596,9 +1608,9 @@
     document.getElementById('editChapSubject').value = '';
     document.getElementById('editChapTitle').value = '';
     document.getElementById('editChapSubtopics').value = '';
-    document.getElementById('editChapDuration').value = '45m concept + 30m MCQs';
-    document.getElementById('editChapResource').value = 'YouTube / PTB PDF';
-    document.getElementById('editChapPractice').value = 'Timed drills';
+    document.getElementById('editChapDuration').value = '45m';
+    document.getElementById('editChapResource').value = 'YouTube';
+    document.getElementById('editChapPractice').value = 'PTB / Online MCQs';
     document.getElementById('editChapStatus').value = 'Not Started';
     document.getElementById('editChapNotes').value = '';
     document.getElementById('chapterModal').classList.add('open');
@@ -1608,10 +1620,9 @@
   document.getElementById('saveChapterBtn').addEventListener('click', () => {
     const id = document.getElementById('editChapId').value;
     const obj = {
-      id: id || ('c_' + Date.now()),
-      sec: document.getElementById('editChapSec').value,
+      id: id || ('c_' + Date.now()), sec: document.getElementById('editChapSec').value,
       subject: document.getElementById('editChapSubject').value.trim() || 'General',
-      title: document.getElementById('editChapTitle').value.trim() || 'Untitled Chapter',
+      title: document.getElementById('editChapTitle').value.trim() || 'Untitled',
       subtopics: document.getElementById('editChapSubtopics').value.trim(),
       duration: document.getElementById('editChapDuration').value.trim(),
       resource: document.getElementById('editChapResource').value.trim(),
@@ -1620,129 +1631,64 @@
       notes: document.getElementById('editChapNotes').value.trim(),
       flippedFromWeak: false
     };
-    if (id) {
-      const idx = state.syllabus.findIndex(c => c.id === id);
-      if (idx !== -1) {
-        obj.flippedFromWeak = state.syllabus[idx].flippedFromWeak || (state.syllabus[idx].status === 'Weak' && (obj.status === 'Strong' || obj.status === 'Done'));
-        state.syllabus[idx] = obj;
-      }
-    } else {
-      state.syllabus.push(obj);
-    }
-    saveState();
-    document.getElementById('chapterModal').classList.remove('open');
-    renderSyllabus(); renderDashboard(); checkAndRenderBadges();
-    showToast('Chapter saved!');
+    if (id) { const idx = state.syllabus.findIndex(c => c.id === id); if (idx !== -1) state.syllabus[idx] = obj; }
+    else state.syllabus.push(obj);
+    saveState(); document.getElementById('chapterModal').classList.remove('open'); renderSyllabus(); checkAndRenderBadges();
   });
 
   // Timer events
   document.getElementById('timerPresetRow').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-focus]');
-    if (!b) return;
-    clearInterval(timerInterval); timerRunning = false;
-    timerFocusMin = Number(b.dataset.focus); timerBreakMin = Number(b.dataset.break);
+    const b = e.target.closest('[data-focus]'); if (!b) return;
+    clearInterval(timerInterval); timerRunning = false; timerFocusMin = Number(b.dataset.focus); timerBreakMin = Number(b.dataset.break);
     timerPhase = 'focus'; timerRemainingSec = timerFocusMin * 60; timerElapsedFocusSec = 0;
-    document.querySelectorAll('#timerPresetRow .seg-btn').forEach(x => x.classList.toggle('active', x === b));
-    updateTimerUI();
+    document.querySelectorAll('#timerPresetRow .seg-btn').forEach(x => x.classList.toggle('active', x === b)); updateTimerUI();
   });
   document.getElementById('applyCustomFocusBtn').addEventListener('click', () => {
-    const v = Number(document.getElementById('customFocusMin').value);
-    if (!v || v < 1) return;
-    clearInterval(timerInterval); timerRunning = false;
-    timerFocusMin = v; timerPhase = 'focus'; timerRemainingSec = v * 60; timerElapsedFocusSec = 0;
-    updateTimerUI();
+    const v = Number(document.getElementById('customFocusMin').value); if (!v || v < 1) return;
+    clearInterval(timerInterval); timerRunning = false; timerFocusMin = v; timerPhase = 'focus'; timerRemainingSec = v * 60; timerElapsedFocusSec = 0; updateTimerUI();
   });
   document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
-    if (timerRunning) { clearInterval(timerInterval); timerRunning = false; }
-    else { timerRunning = true; timerInterval = setInterval(tickTimer, 1000); }
+    if (timerRunning) { clearInterval(timerInterval); timerRunning = false; } else { timerRunning = true; timerInterval = setInterval(tickTimer, 1000); }
     updateTimerUI();
   });
-  document.getElementById('timerResetBtn').addEventListener('click', () => {
-    clearInterval(timerInterval); timerRunning = false;
-    timerRemainingSec = (timerPhase === 'focus' ? timerFocusMin : timerBreakMin) * 60;
-    timerElapsedFocusSec = 0;
-    updateTimerUI();
-  });
-  document.getElementById('timerLogNowBtn').addEventListener('click', () => {
-    const m = Math.round(timerElapsedFocusSec / 60);
-    if (m < 1) { showToast('Run timer at least 1 min first.'); return; }
-    addStudyMinutes(m, 'Focus Timer');
-    timerElapsedFocusSec = 0;
-  });
-  document.querySelectorAll('[data-quicklog]').forEach(b => {
-    b.addEventListener('click', () => addStudyMinutes(Number(b.dataset.quicklog), 'Quick Log'));
-  });
-  document.getElementById('addCustomLogBtn').addEventListener('click', () => {
-    const v = Number(document.getElementById('customLogMin').value);
-    if (!v || v < 1) return;
-    addStudyMinutes(v, 'Manual');
-    document.getElementById('customLogMin').value = '';
-  });
+  document.getElementById('timerResetBtn').addEventListener('click', () => { clearInterval(timerInterval); timerRunning = false; timerRemainingSec = (timerPhase === 'focus' ? timerFocusMin : timerBreakMin) * 60; timerElapsedFocusSec = 0; updateTimerUI(); });
+  document.getElementById('timerLogNowBtn').addEventListener('click', () => { const m = Math.round(timerElapsedFocusSec / 60); if (m < 1) { showToast('Run timer at least 1 min first.'); return; } addStudyMinutes(m, 'Focus Timer'); timerElapsedFocusSec = 0; });
+  document.querySelectorAll('[data-quicklog]').forEach(b => b.addEventListener('click', () => addStudyMinutes(Number(b.dataset.quicklog), 'Quick Log')));
+  document.getElementById('addCustomLogBtn').addEventListener('click', () => { const v = Number(document.getElementById('customLogMin').value); if (!v || v < 1) return; addStudyMinutes(v, 'Manual'); document.getElementById('customLogMin').value = ''; });
 
-  // Calculators live input
-  ['fastCorrect','fastWrong','fastTotal','ibaMath','ibaEng'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateCalculators);
-  });
+  ['fastCorrect','fastWrong','fastTotal','ibaMath','ibaEng'].forEach(id => document.getElementById(id).addEventListener('input', updateCalculators));
   document.getElementById('saveFastMockBtn').addEventListener('click', () => {
-    const fc = Number(document.getElementById('fastCorrect').value) || 0;
-    const fw = Number(document.getElementById('fastWrong').value) || 0;
-    const ft = Math.max(1, Number(document.getElementById('fastTotal').value) || 100);
+    const fc = Number(document.getElementById('fastCorrect').value) || 0, fw = Number(document.getElementById('fastWrong').value) || 0, ft = Math.max(1, Number(document.getElementById('fastTotal').value) || 100);
     const pct = Math.min(100, (Math.max(0, fc - fw * 0.25) / ft) * 100);
-    state.mocks.push({
-      id: 'm_' + Date.now(), type:'FAST', date: getStudyDateKey(),
-      scoreLabel: `${pct.toFixed(1)}%`, detail: `${fc}✓ ${fw}✗ / ${ft}`, beatTarget: pct >= 78
-    });
-    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped();
-    showToast('FAST mock saved!');
+    state.mocks.push({ id:'m_'+Date.now(), type:'FAST', date:getStudyDateKey(), scoreLabel:`${pct.toFixed(1)}%`, detail:`${fc}✓ ${fw}✗ / ${ft}`, beatTarget:pct>=78 });
+    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped(); showToast('FAST mock saved!');
   });
   document.getElementById('saveIbaMockBtn').addEventListener('click', () => {
-    const im = Number(document.getElementById('ibaMath').value) || 0;
-    const ie = Number(document.getElementById('ibaEng').value) || 0;
-    const tot = im + ie;
-    state.mocks.push({
-      id: 'm_' + Date.now(), type:'IBA', date: getStudyDateKey(),
-      scoreLabel: `${tot}/360`, detail: `M:${im} E:${ie}`, beatTarget: (im>=104 && ie>=104 && tot>=228)
-    });
-    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped();
-    showToast('IBA mock saved!');
+    const im = Number(document.getElementById('ibaMath').value) || 0, ie = Number(document.getElementById('ibaEng').value) || 0, tot = im + ie;
+    state.mocks.push({ id:'m_'+Date.now(), type:'IBA', date:getStudyDateKey(), scoreLabel:`${tot}/360`, detail:`M:${im} E:${ie}`, beatTarget:(im>=104&&ie>=104&&tot>=228) });
+    saveState(); renderMocks(); checkAndRenderBadges(); renderWrapped(); showToast('IBA mock saved!');
   });
   document.getElementById('mockHistoryList').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-del-mock]');
-    if (!b) return;
-    state.mocks = state.mocks.filter(m => m.id !== b.dataset.delMock);
-    saveState(); renderMocks(); checkAndRenderBadges(true); renderWrapped();
+    const b = e.target.closest('[data-del-mock]'); if (!b) return;
+    state.mocks = state.mocks.filter(m => m.id !== b.dataset.delMock); saveState(); renderMocks(); checkAndRenderBadges(true); renderWrapped();
   });
 
-  // Wrapped mode
   document.getElementById('wrappedModeTabs').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-wmode]');
-    if (!b) return;
-    activeWrappedMode = b.dataset.wmode;
-    document.querySelectorAll('#wrappedModeTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
-    document.getElementById('monthPickerRow').style.display = activeWrappedMode === 'month' ? 'block' : 'none';
-    renderWrapped();
+    const b = e.target.closest('[data-wmode]'); if (!b) return;
+    activeWrappedMode = b.dataset.wmode; document.querySelectorAll('#wrappedModeTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('monthPickerRow').style.display = activeWrappedMode === 'month' ? 'block' : 'none'; renderWrapped();
   });
   document.getElementById('wrappedMonthSelect').addEventListener('change', renderWrapped);
 
-  function renderAll() {
-    applyTheme();
-    renderDashboard();
-    renderSyllabus();
-    renderLogs();
-    updateTimerUI();
-    updateCalculators();
-    renderMocks();
-    renderWrapped();
-    checkAndRenderBadges(true);
-  }
-
+  function renderAll() { applyTheme(); renderDashboard(); renderSyllabus(); renderLogs(); updateTimerUI(); updateCalculators(); renderMocks(); renderWrapped(); checkAndRenderBadges(true); }
   renderAll();
-  setInterval(renderDashboard, 60000);
+
+  // Check date rollover every 30s and when app comes back to foreground
+  setInterval(checkDateRollover, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDateRollover(); });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
   }
 })();
 </script>

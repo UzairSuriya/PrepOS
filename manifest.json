@@ -1,7 +1,7 @@
 {
   "name": "PrepOS 2027 — Entry Test & Board Tracker",
   "short_name": "PrepOS",
-  "description": "Offline-first Exam & Entry-Test Countdown Tracker for BIEK HSC-II, FAST-NUCES Karachi, and IBA Karachi Round 2.",
+  "description": "Offline-first Exam & Entry-Test Countdown Tracker with strict day-by-day planning for BIEK HSC-II, FAST-NUCES Karachi, and IBA Karachi Round 2.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",
